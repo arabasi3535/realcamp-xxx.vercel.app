@@ -202,6 +202,12 @@ main{max-width:1680px}
 <script src="assets_pack/pack5.js"></script>
 <script src="assets_pack/pack6.js"></script>
 <script src="assets_pack/pack7.js"></script>
+<script src="assets_pack/pack8.js"></script>
+<script src="assets_pack/pack9.js"></script>
+<script src="assets_pack/pack10.js"></script>
+<script src="assets_pack/pack11.js"></script>
+<script src="assets_pack/pack12.js"></script>
+<script src="assets_pack/pack13.js"></script>
 <!--/PACKS-->
 <script>
 {
@@ -225,7 +231,7 @@ let LOCAL_IMG = restore('rcp_img') || {};
 let LOCAL_LOGO = restore('rcp_logo') || {};
 let G={}, V={}, B={}, GROUPS={};
 /* 열림 그림 실측(그림 속 차체를 닫힌 그림과 맞춰 계산, cm). openDx·Dy = 열림 그림 중심 - 차체 중심 */
-const VEH_OPEN={"CAR-01":{"openW":273,"openL":399,"openDx":0,"openDy":20},"CAR-02":{"openW":323,"openL":471,"openDx":0,"openDy":14},"CAR-03":{"openW":300,"openL":537,"openDx":0,"openDy":27},"CAR-04":{"openW":324,"openL":533,"openDx":0,"openDy":14},"CAR-05":{"openW":208,"openL":653,"openDx":1,"openDy":68},"CAR-06":{"openW":325,"openL":581,"openDx":0,"openDy":20},"RV-01":{"openW":287,"openL":525,"openDx":43,"openDy":0},"RV-02":{"openW":286,"openL":550,"openDx":43,"openDy":0},"TRL-01":{"openW":251,"openL":421,"openDx":-5,"openDy":5},"TRL-02":{"openW":323,"openL":674,"openDx":-10,"openDy":0},"TRT-01":{"openW":529,"openL":400,"openDx":0,"openDy":0},"CRG-01":{"openW":152,"openL":240,"openDx":0,"openDy":0},"OPT-01":{"openW":98,"openL":235,"openDx":4,"openDy":10},"OPT-02":{"openW":101,"openL":259,"openDx":5,"openDy":13}};
+const VEH_OPEN={"CAR-01":{"openW":273,"openL":399,"openDx":0,"openDy":20},"CAR-02":{"openW":323,"openL":471,"openDx":0,"openDy":14},"CAR-03":{"openW":300,"openL":537,"openDx":0,"openDy":27},"CAR-04":{"openW":324,"openL":533,"openDx":0,"openDy":14},"CAR-05":{"openW":208,"openL":653,"openDx":1,"openDy":68},"CAR-06":{"openW":325,"openL":581,"openDx":0,"openDy":20},"RV-01":{"openW":287,"openL":525,"openDx":43,"openDy":0},"RV-02":{"openW":286,"openL":550,"openDx":43,"openDy":0},"TRL-01":{"openW":251,"openL":421,"openDx":-5,"openDy":5},"TRL-02":{"openW":323,"openL":674,"openDx":-10,"openDy":0},"TRT-01":{"openW":529,"openL":400,"openDx":0,"openDy":0},"CRG-01":{"openW":152,"openL":240,"openDx":0,"openDy":0},"OPT-01":{"openW":98,"openL":235,"openDx":4,"openDy":10},"OPT-02":{"openW":101,"openL":259,"openDx":5,"openDy":13},"CAR-07":{"openW":309,"openL":671,"openDx":-3,"openDy":74}};
 function rebuild(){
   B = Object.assign({}, BRANDS, FILE_CUSTOM.brands||{}, LOCAL.brands||{});
   G = {}; [GEAR, FILE_CUSTOM.gear||[], LOCAL.gear||[]].forEach((arr,i)=>arr.forEach(g=>{ G[g.id]=Object.assign({},g,{_src:i}); }));
