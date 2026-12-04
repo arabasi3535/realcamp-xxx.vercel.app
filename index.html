@@ -2,7 +2,15 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#22372c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="캠핑플래너">
 <title>리얼캠프 플래너</title>
 <style>
 :root{--bg:#f3f1ec;--card:#fff;--ink:#24231f;--sub:#6b6860;--line:#e2ddd2;--acc:#2f6b4f;--acc2:#d9822b;--bad:#c0392b;--warn:#b9770e;}
@@ -116,6 +124,53 @@ main{max-width:1680px}
 .lock form{background:#fff;border-radius:16px;padding:24px;width:min(320px,90vw);text-align:center}
 .lock input{width:100%;font-size:20px;text-align:center;letter-spacing:6px;padding:10px;margin:12px 0}
 .hide{display:none!important}
+.mbar,.mclose,.rotate{display:none}
+@media (orientation:portrait) and (max-width:700px){ .rotate{display:flex;position:fixed;left:8px;right:8px;bottom:8px;z-index:60;background:#22372c;color:#fff;border-radius:10px;padding:8px 10px;font-size:13px;align-items:center;justify-content:space-between;gap:8px} .rotate button{border:0;border-radius:6px;padding:4px 8px} #lock:not(.hide)~.rotate{display:none} }
+/* 휴대폰 가로 화면 */
+@media (orientation:landscape) and (max-height:540px){
+  html,body{overflow:hidden;height:100%}
+  header{display:none!important}
+  main{padding:0!important;margin:0!important;max-width:none!important}
+  .mainwrap{grid-template-columns:200px minmax(0,1fr);gap:4px;height:100dvh;padding:4px max(4px,env(safe-area-inset-right)) 4px max(4px,env(safe-area-inset-left));box-sizing:border-box}
+  .mainwrap.nolist{grid-template-columns:0 minmax(0,1fr);gap:0}
+  .mainwrap.nolist .browse{display:none}
+  .browse{position:static;height:calc(100dvh - 8px);max-height:none;padding:6px;border-radius:10px}
+  .tabs{margin-bottom:4px}.tabs button{padding:4px;font-size:12px}
+  .browse input,.browse select{font-size:12px;padding:3px 4px;min-width:0}
+  .browse .row{gap:4px;margin-bottom:4px!important;flex-wrap:nowrap}
+  .browse label.muted{font-size:11px;white-space:nowrap}
+  #sort{width:72px}
+  .browse .chips{flex-wrap:nowrap;overflow-x:auto;margin-bottom:4px;scrollbar-width:none}
+  .browse .chips button{padding:3px 7px;font-size:11px;white-space:nowrap;flex:0 0 auto}
+  #vehF p{display:none}
+  #catCount{font-size:11px}
+  .blist{gap:4px}
+  .bi{padding:4px;gap:6px;border-radius:8px}
+  .bi .th{flex:0 0 50px;height:44px}.bi .th img{max-width:48px;max-height:42px}
+  .bi .tx{font-size:10.5px;line-height:1.25}.bi .tx .nm{font-size:12px}
+  .bi .brand img{height:12px}.bi .sw i{width:10px;height:10px}
+  .bi .ib{width:20px;height:20px;font-size:11px}.bi .add{display:none}
+  .stage{display:flex;flex-direction:column;height:calc(100dvh - 8px);position:relative;min-width:0;order:0!important;grid-column:2}
+  .browse{grid-column:1;grid-row:1}.stage{grid-row:1}
+  .mbar{display:flex;gap:4px;align-items:center;flex:0 0 auto;margin-bottom:4px}
+  .mbar button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 9px;font-size:13px;font-weight:600}
+  #hint{display:none}
+  #cvWrap{flex:1;min-height:0;margin:0!important;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  canvas.board{border-radius:8px}
+  .selbar{position:absolute;left:6px;right:6px;bottom:6px;margin:0;z-index:5;background:rgba(255,255,255,.94);border-radius:10px;padding:4px 6px;flex-wrap:nowrap;overflow-x:auto;min-height:0;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+  .selbar .btn{padding:4px 8px;font-size:12px;white-space:nowrap}.selbar>*{flex:0 0 auto;white-space:nowrap}.selbar input[type=number]{width:52px}.selbar select,.selbar input{font-size:12px}
+  .selbar>.muted:only-child{display:none}
+  .selbar:has(>.muted:only-child){display:none}
+  .drawer{display:none;position:fixed;top:6px;bottom:6px;right:max(6px,env(safe-area-inset-right));width:min(560px,70vw);z-index:40;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:30px 8px 8px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+  .drawer.open{display:block}
+  .panels.drawer.open{display:grid;grid-template-columns:1fr;gap:8px;margin:0}
+  .mclose{display:block;position:absolute;top:4px;right:6px;border:0;background:none;font-size:18px;cursor:pointer}
+  .drawer .row{flex-wrap:wrap}
+  .cmpbar{bottom:56px}
+  .toast{bottom:60px}
+  .modal .box{max-height:90dvh}
+}
+
 @media(max-width:600px){header h1 span{display:none}}
 .shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 </style>
@@ -128,8 +183,9 @@ main{max-width:1680px}
   <div class="muted" id="pwMsg" style="margin-top:8px;min-height:18px"></div>
 </form></div>
 <header class="hide" id="hdr">
-  <div class="top" style="padding-bottom:8px"><h1>🏕️ 리얼캠프 플래너 <span style="font-weight:400;font-size:12px;opacity:.8">장비·차량을 누르면 오른쪽 사이트에 실제 크기로 놓여요</span></h1><button class="btn sm alt" onclick="lockNow()">잠그기</button></div>
+  <div class="top" style="padding-bottom:8px"><h1>🏕️ 리얼캠프 플래너 <span style="font-weight:400;font-size:12px;opacity:.8">장비·차량을 누르면 오른쪽 사이트에 실제 크기로 놓여요</span></h1><span><button class="btn sm alt hide" id="installBtn" onclick="installApp()">앱 설치</button> <button class="btn sm alt" onclick="lockNow()">잠그기</button></span></div>
 </header>
+<div class="rotate" id="rotateTip">📱 가로로 돌리면 넓게 볼 수 있어요 <button onclick="this.parentNode.remove()">닫기</button></div>
 <main class="hide" id="app">
 <div class="mainwrap">
   <aside class="card browse">
@@ -149,6 +205,17 @@ main{max-width:1680px}
     <div class="blist" id="catGrid"></div>
   </aside>
   <section class="stage">
+    <div class="mbar" id="mbar">
+      <button onclick="mList()" title="목록 접기/펴기">☰</button>
+      <button onclick="mOpen('setBox')">⚙ 세팅</button>
+      <button onclick="mOpen('panels')">📋 점검·합계</button>
+      <button onclick="mNight()">🌙</button>
+      <button onclick="editParty()">👪</button>
+      <span style="flex:1"></span>
+      <button class="hide" id="installBtn2" onclick="installApp()">⬇ 설치</button>
+      <button onclick="lockNow()">🔒</button>
+    </div>
+    <div id="setBox" class="drawer"><button class="mclose" onclick="mClose()">✕</button>
     <div class="card" style="margin-bottom:8px">
       <div class="row">
         <b>세팅</b><select id="laySel"></select>
@@ -176,10 +243,11 @@ main{max-width:1680px}
         <label class="muted"><input type="checkbox" id="tLogo" checked> 로고</label>
       </div>
     </div>
-    <div style="margin-top:8px"><canvas class="board" id="setCanvas"></canvas></div>
+    </div>
+    <div style="margin-top:8px" id="cvWrap"><canvas class="board" id="setCanvas"></canvas></div>
     <div class="selbar" id="selBar"></div>
-    <div class="muted">끌어서 옮기기 · 놓인 장비를 누르면 회전·색상·어닝·스트링·타프 높이를 바꿀 수 있어요. 빨간 테두리는 겹침·이탈, 점선은 스트링 범위예요.</div>
-    <div class="panels">
+    <div class="muted" id="hint">끌어서 옮기기 · 놓인 장비를 누르면 회전·색상·어닝·스트링·타프 높이를 바꿀 수 있어요. 빨간 테두리는 겹침·이탈, 점선은 스트링 범위예요.</div>
+    <div class="panels drawer" id="panels"><button class="mclose" onclick="mClose()">✕</button>
       <div class="card"><h3>점검</h3><ul class="chk" id="checks"></ul></div>
       <div class="card"><h3>합계</h3><div id="totals"></div></div>
       <div class="card"><h3>배치한 장비</h3><div class="list" id="placedList"></div></div>
@@ -254,6 +322,7 @@ function variantsOf(id){ const g=G[id]; return g? GROUPS[g.group||g.id]||[id] : 
 /* ===================== 그림 ===================== */
 const PACK = window.ASSET_PACK || {};
 const IMG = {};
+const COMPACT = window.matchMedia('(orientation:landscape) and (max-height:540px)');
 const HAS_PACK = Object.keys(PACK).length>50;
 const LOGO_BAD = new Set(); window.LOGO_BAD=LOGO_BAD;
 function pathOf(id,kind){ if(LOCAL_IMG[id]&&LOCAL_IMG[id][kind]) return LOCAL_IMG[id][kind]; const o=G[id]; if(o&&o.img) id=o.img; const r=(LOCAL_IMG[id]&&LOCAL_IMG[id][kind]) || PACK[`${id}_${kind}`] || (kind==='shop'&&PACK[`${id}_top`]); if(r) return r; return HAS_PACK?'':`assets/${id}_${kind}.webp`; } // 그림 묶음이 있으면 묶음에 없는 그림은 요청하지 않음
@@ -502,8 +571,8 @@ class Board{
     cv.addEventListener('pointerdown',e=>this.down(e)); cv.addEventListener('pointermove',e=>this.move(e));
     const up=()=>this.up(); cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up); }
   static redrawAll(){ Board.all.forEach(b=>{ if(b.cv.offsetParent) b.draw(); }); }
-  resize(){ const L=lay(), s=L.site; const W=Math.min(this.cv.parentElement.clientWidth, document.documentElement.clientWidth-24);
-    const tw=s.w+MARGIN*2, td=s.d+MARGIN*2, maxH=Math.max(340,window.innerHeight*0.8);
+  resize(){ const L=lay(), s=L.site, P=this.cv.parentElement, cmp=COMPACT.matches; const W=cmp?P.clientWidth:Math.min(P.clientWidth, document.documentElement.clientWidth-24);
+    const tw=s.w+MARGIN*2, td=s.d+MARGIN*2, maxH=cmp?Math.max(120,P.clientHeight):Math.max(340,window.innerHeight*0.8);
     const sc=Math.min(W/tw, maxH/td), dpr=window.devicePixelRatio||1;
     this.cv.style.width=(tw*sc)+'px'; this.cv.style.height=(td*sc)+'px'; this.cv.width=Math.round(tw*sc*dpr); this.cv.height=Math.round(td*sc*dpr);
     this.k=sc*dpr; this.css=sc; this.dpr=dpr; this.draw(); }
@@ -614,6 +683,11 @@ Board.all=[];
 window.Board=Board;
 const setB=new Board($('#setCanvas'),'edit');
 window.addEventListener('resize',()=>{ if(cur==='set') setB.resize();  });
+COMPACT.addEventListener && COMPACT.addEventListener('change',()=>setTimeout(()=>setB.resize(),50));
+window.mOpen=id=>{ const el=$('#'+id), on=!el.classList.contains('open'); mClose(); if(on) el.classList.add('open'); };
+window.mClose=()=>document.querySelectorAll('.drawer.open').forEach(d=>d.classList.remove('open'));
+window.mList=()=>{ document.querySelector('.mainwrap').classList.toggle('nolist'); setTimeout(()=>setB.resize(),30); };
+window.mNight=()=>{ const c=$('#tNight'); c.checked=!c.checked; c.dispatchEvent(new Event('change')); c.dispatchEvent(new Event('input')); };
 ['tNight','tRoof','tTarp','tGrid','tLogo'].forEach(id=>$('#'+id).onchange=e=>{ const key={tNight:'night',tRoof:'roof',tTarp:'tarp',tGrid:'grid',tLogo:'logo'}[id]; setB[key]=e.target.checked; setB.draw(); });
 setB.onSelect=()=>renderSel(); setB.onChange=()=>renderSidePanels();
 
@@ -738,6 +812,17 @@ window.showVeh=showVeh;
 
 /* ===================== 시작 ===================== */
 Object.defineProperty(window,'S',{get:()=>S}); window.save=save; window.lay=lay; window.placeGear=placeGear;
+/* ===================== 앱 설치 ===================== */
+if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')) navigator.serviceWorker.register('sw.js').catch(()=>{});
+let deferredInstall=null; const standalone=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone;
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+function showInstall(){ if(standalone) return; ['#installBtn','#installBtn2'].forEach(s=>{ const b=$(s); if(b) b.classList.remove('hide'); }); }
+window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferredInstall=e; showInstall(); });
+if(isIOS) showInstall();
+window.installApp=async()=>{ if(deferredInstall){ deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall=null; ['#installBtn','#installBtn2'].forEach(s=>$(s).classList.add('hide')); }
+  else if(isIOS) ask('아이폰은 Safari 아래쪽 공유 버튼(□↑) → "홈 화면에 추가"를 누르면 설치돼요.',()=>{});
+  else ask('브라우저 메뉴(⋮)에서 "앱 설치" 또는 "홈 화면에 추가"를 눌러 주세요.',()=>{}); };
+window.addEventListener('appinstalled',()=>toast('설치됐어요. 홈 화면에서 여세요.'));
 /* ===================== 잠금(비밀번호) ===================== */
 // 화면 잠금용입니다. 정적 사이트라 파일 자체를 숨기지는 못해요.
 const PW_HASH=8175273069625588;
