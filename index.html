@@ -2,227 +2,197 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>리얼캠프 - 실측 캠핑 시뮬레이션</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>리얼캠프 플래너</title>
 <style>
-:root{--bg:#f4f1ea;--card:#fff;--ink:#2b2a27;--sub:#6d6a63;--line:#e2ddd2;--acc:#2f6b4f;--acc2:#e0892b;--bad:#c0392b;--warn:#d68910;--ok:#2e8b57;}
-*{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
-header{position:sticky;top:0;z-index:20;background:#23382d;color:#fff;padding:8px 12px 0}
+:root{--bg:#f3f1ec;--card:#fff;--ink:#24231f;--sub:#6b6860;--line:#e2ddd2;--acc:#2f6b4f;--acc2:#d9822b;--bad:#c0392b;--warn:#b9770e;}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;overflow-x:clip}
+header{position:sticky;top:0;z-index:20;background:#22372c;color:#fff;padding:8px 12px 0}
 .top{display:flex;align-items:center;gap:10px}
-.top h1{font-size:17px;margin:0;flex:1;letter-spacing:-.3px}
-.money{background:#fff2;padding:4px 10px;border-radius:999px;font-weight:700;font-variant-numeric:tabular-nums}
-nav{display:flex;gap:2px;overflow-x:auto;margin-top:8px;scrollbar-width:none}
-nav button{flex:0 0 auto;background:none;border:0;color:#cfe0d6;padding:8px 12px;font-size:14px;border-bottom:3px solid transparent;cursor:pointer}
+.top h1{font-size:17px;margin:0;flex:1}
+nav{display:flex;gap:2px;overflow-x:auto;margin-top:6px;scrollbar-width:none}
+nav button{flex:0 0 auto;background:none;border:0;color:#cfe0d6;padding:8px 11px;font-size:14px;border-bottom:3px solid transparent;cursor:pointer}
 nav button.on{color:#fff;border-color:var(--acc2);font-weight:700}
-main{max-width:1180px;margin:0 auto;padding:12px}
+main{max-width:1240px;margin:0 auto;padding:12px}
 .screen{display:none}.screen.on{display:block}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
-h2{font-size:17px;margin:4px 0 10px}h3{font-size:15px;margin:2px 0 8px}
-.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 12px;font-size:14px;cursor:pointer;font-weight:600}
+h2{font-size:17px;margin:2px 0 10px}h3{font-size:15px;margin:2px 0 8px}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 12px;font-size:14px;cursor:pointer;font-weight:600;white-space:nowrap}
 .btn.alt{background:#fff;color:var(--acc);border:1px solid var(--acc)}
 .btn.warn{background:var(--acc2)}.btn.bad{background:var(--bad)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn.sm{padding:5px 9px;font-size:13px}
 .muted{color:var(--sub);font-size:13px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px}
-.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
-.item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:4px;cursor:pointer;position:relative}
-.item .thumb{height:110px;display:flex;align-items:center;justify-content:center;background:#f7f5f0;border-radius:8px;overflow:hidden}
-.item .thumb img{max-width:95%;max-height:105px}
-.item .nm{font-weight:700;font-size:14px;line-height:1.25}
-.item .br{font-size:12px;color:var(--sub)}
-.item .pr{font-weight:700;color:var(--acc)}
-.item .own{position:absolute;top:6px;right:6px;background:var(--acc2);color:#fff;border-radius:999px;font-size:11px;padding:2px 7px}
-.ph{width:80%;height:70%;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff8;font-size:12px}
-.est{display:inline-block;background:#fff3cd;color:#8a6d00;border-radius:4px;font-size:11px;padding:0 4px;margin-left:3px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:760px){.two{grid-template-columns:1fr}}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;cursor:pointer;font-size:13px;display:inline-flex;align-items:center;gap:5px}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:3px;cursor:pointer;position:relative}
+.thumb{height:120px;display:flex;align-items:center;justify-content:center;background:#f7f5f0;border-radius:8px;overflow:hidden}
+.thumb img{max-width:95%;max-height:112px}
+.nm{font-weight:700;font-size:14px;line-height:1.25}
+.pr{font-weight:700;color:var(--acc)}
+.flag{position:absolute;top:6px;right:6px;display:flex;gap:3px}
+.flag span{background:var(--acc2);color:#fff;border-radius:999px;font-size:11px;padding:2px 7px}
+.flag span.w{background:#6b7f9e}
+.sw{display:flex;gap:4px;flex-wrap:wrap}
+.sw i{width:16px;height:16px;border-radius:50%;border:1px solid #0003;display:inline-block;cursor:pointer}
+.sw i.on{outline:2px solid var(--acc);outline-offset:1px}
+.est{display:inline-block;background:#fff3cd;color:#8a6d00;border-radius:4px;font-size:11px;padding:0 4px;margin-left:3px;font-weight:600}
+.mall{display:inline-block;background:#e6eefb;color:#2b4f8a;border-radius:4px;font-size:11px;padding:0 4px;margin-left:3px;font-weight:600}
+.ok{display:inline-block;background:#e3f2e9;color:#1e6b43;border-radius:4px;font-size:11px;padding:0 4px;margin-left:3px;font-weight:600}
+.brand{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--sub)}
+.brand img{height:16px;max-width:70px;object-fit:contain}
+.brand b{font-weight:700}
 table.spec{border-collapse:collapse;width:100%;font-size:13px}
-table.spec td{border-bottom:1px solid var(--line);padding:5px 4px;vertical-align:top}
-table.spec td:first-child{color:var(--sub);width:34%}
+table.spec td,table.spec th{border-bottom:1px solid var(--line);padding:5px 4px;vertical-align:top;text-align:left}
+table.spec td:first-child{color:var(--sub);width:32%}
+.cmp td:first-child{width:auto}
 .modal{position:fixed;inset:0;background:#0007;display:none;align-items:center;justify-content:center;z-index:50;padding:12px}
 .modal.on{display:flex}
-.modal .box{background:#fff;border-radius:14px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:16px}
-.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.pick .opt{border:2px solid var(--line);border-radius:10px;padding:6px;cursor:pointer;background:#fff;font-size:13px}
-.pick .opt.on{border-color:var(--acc);background:#eef6f1}
-.pick .opt img{width:100%;height:70px;object-fit:cover;border-radius:6px}
-.pick .opt.dis{opacity:.4;cursor:not-allowed}
-.gauge{height:14px;background:#eee;border-radius:999px;overflow:hidden}
-.gauge>div{height:100%;background:var(--acc);transition:width .2s}
-.gauge.over>div{background:var(--bad)}
+.modal .box{background:#fff;border-radius:14px;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:16px}
+.modal .box.wide{max-width:980px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px}
+.layout>div{min-width:0}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+canvas.board{display:block;border-radius:12px;touch-action:none;background:#7a8f6a;max-width:100%}
 .chk{list-style:none;padding:0;margin:0;font-size:13px}
 .chk li{padding:5px 0;border-bottom:1px dashed var(--line);display:flex;gap:6px}
 .chk .i{flex:0 0 20px;text-align:center}
-#siteWrap{position:relative}
-#siteCanvas,#fireCanvas{width:100%;display:block;border-radius:12px;touch-action:none;background:#7a8f6a}
-.palette{display:flex;gap:6px;overflow-x:auto;padding:6px 0}
-.palette .p{flex:0 0 86px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px;text-align:center;font-size:11px;cursor:pointer}
-.palette .p img{height:52px;max-width:78px;object-fit:contain;display:block;margin:0 auto}
-.palette .p .c{color:var(--acc2);font-weight:700}
-.toolbar{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
-.siteLayout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:12px}
-.siteLayout>div{min-width:0}
-@media(max-width:900px){.siteLayout{grid-template-columns:minmax(0,1fr)}}
+.selbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0;min-height:34px}
+.selbar label{font-size:13px;display:inline-flex;align-items:center;gap:4px}
+.list{font-size:13px}
+.list .r{display:flex;gap:6px;align-items:center;padding:4px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.list .r img{width:40px;height:30px;object-fit:contain}
+.list .r .f{flex:1}
+.gauge{height:12px;background:#eee;border-radius:999px;overflow:hidden}
+.gauge>div{height:100%;background:var(--acc)}
+.gauge.over>div{background:var(--bad)}
+input[type=number],input[type=text],input[type=search],select{padding:6px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px}
+input[type=number]{width:76px}
+textarea{width:100%;min-height:130px;font-family:ui-monospace,Menlo,monospace;font-size:12px;border:1px solid var(--line);border-radius:8px;padding:8px}
+.cl-sec{margin-bottom:12px}
+.cl-sec h3{display:flex;justify-content:space-between}
+.cl{list-style:none;margin:0;padding:0}
+.cl li{display:flex;gap:8px;align-items:center;padding:6px 2px;border-bottom:1px dashed var(--line);font-size:14px}
+.cl li.done span{text-decoration:line-through;color:var(--sub)}
+.cl input{width:20px;height:20px}
+.cl .q{margin-left:auto;color:var(--sub);font-size:13px;white-space:nowrap}
+.cmpbar{position:fixed;right:14px;bottom:14px;z-index:30;display:none}
 .slot{border:1px solid var(--line);border-radius:10px;padding:6px;text-align:center;background:#fff;cursor:pointer;min-height:110px}
 .slot img{height:56px;max-width:100%;object-fit:contain}
-.bar{height:8px;background:#eee;border-radius:9px;overflow:hidden;margin-top:4px}
-.bar>div{height:100%}
-textarea{width:100%;min-height:140px;font-family:ui-monospace,Menlo,monospace;font-size:12px;border:1px solid var(--line);border-radius:8px;padding:8px}
-input[type=number]{width:70px;padding:4px;border:1px solid var(--line);border-radius:6px}
-select{padding:5px;border:1px solid var(--line);border-radius:6px;background:#fff}
-pre.code{background:#1e1e1e;color:#e6e6e6;padding:10px;border-radius:8px;overflow:auto;font-size:12px;max-height:300px}
+.bar{height:8px;background:#eee;border-radius:9px;overflow:hidden;margin-top:4px}.bar>div{height:100%}
+pre.code{background:#1e1e1e;color:#e6e6e6;padding:10px;border-radius:8px;overflow:auto;font-size:12px;max-height:260px;white-space:pre-wrap}
+table.stat{border-collapse:collapse;font-size:13px;width:100%}
+table.stat th,table.stat td{border:1px solid var(--line);padding:5px;text-align:center}
+table.stat td.c{cursor:pointer}table.stat td.c:hover{background:#eef6f1}
+table.stat td.z{color:#bbb}
+.scroll{overflow-x:auto}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:60;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
-footer{max-width:1180px;margin:0 auto;padding:10px 12px 30px;color:var(--sub);font-size:12px}
+@media print{.browse,.cmpbar,.lock{display:none!important}.mainwrap{display:block}}
+main{max-width:1680px}
+.mainwrap{display:grid;grid-template-columns:370px minmax(0,1fr);gap:12px;align-items:start}
+.browse{position:sticky;top:52px;height:calc(100vh - 64px);display:flex;flex-direction:column;margin:0;padding:10px}
+.tabs{display:flex;gap:4px;margin-bottom:8px}
+.tabs button{flex:1;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px;font-size:14px;font-weight:700;cursor:pointer}
+.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.browse .chips{margin-bottom:6px}.browse .chips button{padding:4px 9px;font-size:12px}
+.blist{overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:6px;padding-right:2px;margin-top:4px}
+.bi{display:flex;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px;cursor:pointer;background:#fff;position:relative}
+.bi:hover{border-color:var(--acc);background:#f6fbf8}
+.bi .th{flex:0 0 76px;height:62px;display:flex;align-items:center;justify-content:center;background:#f7f5f0;border-radius:6px;overflow:hidden}
+.bi .th img{max-width:72px;max-height:58px}
+.bi .tx{flex:1;font-size:12.5px;line-height:1.35}
+.bi .tx .nm{font-size:13.5px}
+.bi .ib{position:absolute;top:4px;right:4px;border:1px solid var(--line);background:#fff;border-radius:50%;width:24px;height:24px;font-size:12px;cursor:pointer;color:var(--sub)}
+.bi .add{position:absolute;bottom:5px;right:6px;font-size:11px;color:var(--acc);font-weight:700}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:10px}
+.panels .card{margin:0}
+@media(max-width:900px){.mainwrap{grid-template-columns:minmax(0,1fr)}.browse{position:static;height:auto;max-height:60vh}.stage{order:-1}}
+.lock{position:fixed;inset:0;z-index:100;background:#22372c;display:flex;align-items:center;justify-content:center}
+.lock form{background:#fff;border-radius:16px;padding:24px;width:min(320px,90vw);text-align:center}
+.lock input{width:100%;font-size:20px;text-align:center;letter-spacing:6px;padding:10px;margin:12px 0}
+.hide{display:none!important}
+@media(max-width:600px){header h1 span{display:none}}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 </style>
 </head>
 <body>
-<header>
-  <div class="top"><h1>🏕️ 리얼캠프 <span style="font-weight:400;font-size:12px;opacity:.8">실측 캠핑 시뮬레이션</span></h1><div class="money" id="money">₩0</div></div>
-  <nav id="nav">
-    <button data-s="home" class="on">홈</button>
-    <button data-s="shop">상점</button>
-    <button data-s="prep">출발 준비</button>
-    <button data-s="site">캠핑장</button>
-    <button data-s="fire">불멍·요리</button>
-    <button data-s="help">도움말</button>
-    <button data-s="dev">장비 추가</button>
-  </nav>
+<div class="lock" id="lock"><form id="lockForm" autocomplete="off">
+  <div style="font-size:34px">🏕️</div><b style="font-size:18px">리얼캠프 플래너</b>
+  <input type="password" id="pw" inputmode="numeric" maxlength="12" placeholder="비밀번호" autofocus>
+  <button class="btn" style="width:100%">열기</button>
+  <div class="muted" id="pwMsg" style="margin-top:8px;min-height:18px"></div>
+</form></div>
+<header class="hide" id="hdr">
+  <div class="top" style="padding-bottom:8px"><h1>🏕️ 리얼캠프 플래너 <span style="font-weight:400;font-size:12px;opacity:.8">장비·차량을 누르면 오른쪽 사이트에 실제 크기로 놓여요</span></h1><button class="btn sm alt" onclick="lockNow()">잠그기</button></div>
 </header>
-<main>
-  <!-- 홈 -->
-  <section class="screen on" id="s-home">
-    <div class="card">
-      <h2>실제 크기로 즐기는 캠핑</h2>
-      <p class="muted" style="margin-top:0">모든 텐트·장비·차량은 실측 치수(cm)로 만들어졌어요. 장비를 사고, 차에 싣고, 캠핑장 데크에 직접 피칭해 보세요.</p>
-      <ol style="padding-left:18px;line-height:1.8;margin:6px 0">
-        <li><b>상점</b>에서 장비·차량 구매</li>
-        <li><b>출발 준비</b>: 가족(키), 장소, 사이트, 차량을 고르고 짐 싣기</li>
-        <li><b>캠핑장</b>: 텐트·타프·장비를 배치 (크기·안전 판정)</li>
-        <li><b>불멍·요리</b>: 장작 넣고 고기·마시멜로 굽기</li>
-        <li><b>하룻밤 보내기</b>로 점수와 게임머니 받기</li>
-      </ol>
-      <div class="row"><button class="btn" onclick="go('prep')">캠핑 떠나기</button><button class="btn alt" onclick="go('shop')">상점 가기</button></div>
+<main class="hide" id="app">
+<div class="mainwrap">
+  <aside class="card browse">
+    <div class="tabs" id="tabs"><button data-t="gear" class="on">장비</button><button data-t="veh">차량·트레일러</button></div>
+    <div id="gearF">
+      <div class="row" style="margin-bottom:6px">
+        <input type="search" id="q" placeholder="모델명·브랜드 검색" style="flex:1">
+        <select id="sort"><option value="">기본 순서</option><option value="p1">가격↑</option><option value="p2">가격↓</option><option value="a1">작은 것부터</option><option value="a2">큰 것부터</option></select>
+      </div>
+      <div class="row" style="margin-bottom:6px"><select id="fBrand" style="flex:1"></select>
+        <label class="muted"><input type="checkbox" id="fOwn"> 내 장비</label><label class="muted"><input type="checkbox" id="fWish"> 관심</label></div>
+      <div class="chips" id="catChips"></div>
     </div>
-    <div class="two">
-      <div class="card" id="homeTrip"></div>
-      <div class="card" id="homeStats"></div>
-    </div>
-  </section>
-
-  <!-- 상점 -->
-  <section class="screen" id="s-shop">
-    <div class="tabs" id="shopTabs"></div>
-    <div class="grid" id="shopGrid"></div>
-  </section>
-
-  <!-- 출발 준비 -->
-  <section class="screen" id="s-prep">
-    <div class="card"><h3>1. 함께 가는 가족 (실제 키 입력)</h3><div id="partyBox"></div></div>
-    <div class="card"><h3>2. 장소</h3><div class="pick" id="placePick"></div><p class="muted" id="placeNote"></p></div>
-    <div class="card"><h3>3. 사이트</h3><div class="pick" id="sitePick"></div></div>
-    <div class="card"><h3>4. 차량</h3><div id="vehBox"></div></div>
-    <div class="card"><h3>5. 짐 싣기</h3><div id="loadBox"></div></div>
-    <div class="card"><div id="departBox"></div></div>
-  </section>
-
-  <!-- 캠핑장 -->
-  <section class="screen" id="s-site">
-    <div id="siteNone" class="card">아직 출발하지 않았어요. <button class="btn sm" onclick="go('prep')">출발 준비</button></div>
-    <div id="siteMain" style="display:none">
-      <div class="siteLayout">
-        <div>
-          <div class="row" style="justify-content:space-between">
-            <div id="siteTitle" style="font-weight:700"></div>
-            <div class="row">
-              <button class="btn sm alt" id="btnNight">🌙 밤 보기</button>
-              <button class="btn sm alt" id="btnRoof">텐트 지붕</button>
-              <button class="btn sm alt" id="btnTarp">타프 숨기기</button>
-            </div>
-          </div>
-          <div id="siteWrap"><canvas id="siteCanvas"></canvas></div>
-          <div class="toolbar" id="selBar"></div>
-          <div class="muted">아래 장비를 누르면 사이트 가운데에 놓여요. 끌어서 옮기고, 선택 후 ↻로 돌리세요.</div>
-          <div class="palette" id="palette"></div>
-        </div>
-        <div>
-          <div class="card"><h3>판정</h3><ul class="chk" id="checks"></ul></div>
-          <div class="card">
-            <div class="row"><button class="btn" id="btnNightStay">하룻밤 보내기</button><button class="btn alt" onclick="go('fire')">불멍·요리</button></div>
-            <p class="muted" style="margin-bottom:0">⛔ 항목이 있으면 밤을 보낼 수 없어요. 안전 규칙은 게임용 권장 규칙입니다.</p>
-          </div>
-        </div>
+    <div id="vehF" class="hide"><div class="chips" id="vehChips"></div>
+      <p class="muted" style="margin:0 0 4px">견인 면허 기준(750kg·3.5t)은 도로교통법 시행규칙 별표18 원문 확인 필요</p></div>
+    <div class="muted" id="catCount"></div>
+    <div class="blist" id="catGrid"></div>
+  </aside>
+  <section class="stage">
+    <div class="card" style="margin-bottom:8px">
+      <div class="row">
+        <b>세팅</b><select id="laySel"></select>
+        <button class="btn sm alt" onclick="layNew()">새 세팅</button>
+        <button class="btn sm alt" onclick="layRename()">이름</button>
+        <button class="btn sm alt" onclick="layDup()">복제</button>
+        <button class="btn sm alt" onclick="layDel()">삭제</button>
+        <button class="btn sm alt" onclick="layClear()">모두 치우기</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <span class="muted">사이트</span><select id="sitePreset"></select>
+        <input type="number" id="siteW" min="200" max="3000" step="10">×<input type="number" id="siteD" min="200" max="3000" step="10">cm
+        <select id="siteFloor"><option value="deck">데크</option><option value="gravel">파쇄석</option><option value="grass">잔디·흙</option></select>
+        <select id="sitePlace"></select>
+        <label class="muted"><input type="checkbox" id="sitePower"> 전기</label>
       </div>
     </div>
-  </section>
-
-  <!-- 불멍 -->
-  <section class="screen" id="s-fire">
-    <div id="fireNone" class="card"></div>
-    <div id="fireMain" style="display:none">
-      <canvas id="fireCanvas"></canvas>
-      <div class="card" style="margin-top:10px">
-        <div class="row" style="justify-content:space-between">
-          <div class="row"><img id="pitIcon" style="height:44px"><div><b id="fireState">불 꺼짐</b><div class="bar" style="width:160px"><div id="fireBar" style="width:0;background:#e67e22"></div></div></div></div>
-          <div class="row">
-            <button class="btn warn" id="btnWood">🪵 장작 넣기</button>
-            <button class="btn alt sm" id="btnSound">🔈 소리 켜기</button>
-          </div>
-        </div>
-        <p class="muted" id="fireInfo"></p>
-      </div>
-      <div class="card"><h3>굽기 (그릴 칸을 눌러 꺼내요)</h3>
-        <div class="row" id="foodBtns" style="margin-bottom:8px"></div>
-        <div class="grid" id="slots" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr))"></div>
+    <div class="row" style="justify-content:space-between">
+      <button class="btn sm alt" onclick="editParty()">가족 편집</button>
+      <div class="row">
+        <label class="muted"><input type="checkbox" id="tNight"> 밤</label>
+        <label class="muted"><input type="checkbox" id="tRoof"> 텐트 지붕</label>
+        <label class="muted"><input type="checkbox" id="tTarp" checked> 타프</label>
+        <label class="muted"><input type="checkbox" id="tGrid" checked> 1m 눈금</label>
+        <label class="muted"><input type="checkbox" id="tLogo" checked> 로고</label>
       </div>
     </div>
-  </section>
-
-  <!-- 도움말 -->
-  <section class="screen" id="s-help">
-    <div class="card">
-      <h2>규칙 안내</h2>
-      <ul style="line-height:1.8;padding-left:18px">
-        <li><b>크기</b>: 장비는 실측 cm로 그려져요. 데크 밖으로 나가거나 다른 장비와 겹치면 빨갛게 표시돼요.</li>
-        <li><b>텐트 안</b>: 매트·침낭·랜턴·의자·테이블은 텐트 안에 둘 수 있어요. 화로대는 텐트 안에 둘 수 없어요.</li>
-        <li><b>스트링</b>: 텐트 둘레 점선은 스트링 여유폭(게임 추정 60cm)이에요.</li>
-        <li><b>피칭 도구</b>: 데크는 데크팩, 파쇄석은 단조팩, 그리고 망치가 필요해요.</li>
-        <li><b>화로대</b>: 데크 위에서는 방염매트 위에 두세요. 텐트와 1.5m 이상 떨어뜨리고 타프 아래는 피하세요.</li>
-        <li><b>난로</b>: 텐트 안 등유난로는 같은 텐트에 일산화탄소 경보기가 있어야 해요. 소화기를 갖추면 안전 점수가 올라가요.</li>
-        <li><b>키</b>: 가족 키와 텐트 이너 높이를 비교해 서서 생활할 수 있는지 알려줘요.</li>
-        <li><b>짐</b>: 장비 수납 크기(리터)의 합이 차량 적재량을 넘으면 출발할 수 없어요. 빈 좌석은 접어서 짐칸으로 써요.</li>
-        <li><b>견인</b>: 총중량 750kg을 넘는 트레일러는 소형견인차 면허가 필요해요(정책브리핑 안내 기준, 도로교통법 시행규칙 별표18 확인 필요).</li>
-      </ul>
-      <p class="muted">‘추정’ 표시는 공식 제원을 찾지 못해 게임용으로 정한 값이에요. 장비 정보의 ‘참고 실제 모델’은 치수 출처를 밝히기 위한 정보이며, 게임 속 브랜드·모델명은 모두 가상입니다. 각 상표는 해당 회사의 소유이며 이 게임과 제휴 관계가 없습니다.</p>
-      <button class="btn bad sm" onclick="resetGame()">처음부터 다시 하기</button>
+    <div style="margin-top:8px"><canvas class="board" id="setCanvas"></canvas></div>
+    <div class="selbar" id="selBar"></div>
+    <div class="muted">끌어서 옮기기 · 놓인 장비를 누르면 회전·색상·어닝·스트링·타프 높이를 바꿀 수 있어요. 빨간 테두리는 겹침·이탈, 점선은 스트링 범위예요.</div>
+    <div class="panels">
+      <div class="card"><h3>점검</h3><ul class="chk" id="checks"></ul></div>
+      <div class="card"><h3>합계</h3><div id="totals"></div></div>
+      <div class="card"><h3>배치한 장비</h3><div class="list" id="placedList"></div></div>
     </div>
   </section>
-
-  <!-- 장비 추가 도우미 -->
-  <section class="screen" id="s-dev">
-    <div class="card">
-      <h2>장비 추가 도우미</h2>
-      <p class="muted" style="margin-top:0">Gemini로 받은 장비 CSV(헤더 포함)를 붙여넣으면 <b>data/gear.js</b>에 넣을 코드로 바꿔 줘요. ‘이 브라우저에서 시험 추가’를 누르면 파일 수정 없이 바로 상점에 나타나요(이 기기에서만).</p>
-      <textarea id="csvIn" placeholder="id,카테고리,세부형태,브랜드,모델명,출시연도,가격_원,외부바닥_가로cm,외부바닥_세로cm,최고높이cm,이너_가로cm,이너_세로cm,이너높이cm,..."></textarea>
-      <div class="row" style="margin:8px 0"><button class="btn" id="btnParse">변환하기</button><button class="btn alt" id="btnTry">이 브라우저에서 시험 추가</button><button class="btn alt" id="btnClearCustom">시험 추가 모두 지우기</button></div>
-      <div id="csvOut"></div>
-    </div>
-    <div class="card">
-      <h3>이미 시험 추가한 장비</h3><div id="customList" class="muted">없음</div>
-    </div>
-  </section>
+</div>
 </main>
-<footer>리얼캠프 1.0 · 게임 속 브랜드·모델명은 가상이며, 실제 상표는 각 회사의 소유입니다(제휴 없음). 치수 출처는 장비 정보의 ‘참고 실제 모델’을 확인하세요.</footer>
 
+<div class="cmpbar" id="cmpBar"><button class="btn warn" onclick="showCompare()">비교 <span id="cmpN"></span></button></div>
 <div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
 <div class="toast" id="toast"></div>
-
 <script src="data/gear.js"></script>
+<script src="data/custom.js"></script>
 <!-- 그림 묶음(선택): 없어도 assets 폴더 그림으로 동작합니다 -->
 <!--PACKS-->
 <script src="assets_pack/pack1.js"></script>
@@ -230,728 +200,550 @@ footer{max-width:1180px;margin:0 auto;padding:10px 12px 30px;color:var(--sub);fo
 <script src="assets_pack/pack3.js"></script>
 <script src="assets_pack/pack4.js"></script>
 <script src="assets_pack/pack5.js"></script>
+<script src="assets_pack/pack6.js"></script>
+<script src="assets_pack/pack7.js"></script>
 <!--/PACKS-->
 <script>
-/* ===================== 기본 유틸 ===================== */
+{
+/* ===================== 유틸 ===================== */
 const $ = s => document.querySelector(s);
-const won = n => '₩' + Math.round(n).toLocaleString('ko-KR');
+window.$ = $;
+const won = n => (n||n===0) ? '₩' + Math.round(n).toLocaleString('ko-KR') : '-';
 const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
-function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),2200); }
-function store(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+const esc = s => String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),2200); }
+function store(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ toast('브라우저 저장 공간이 부족해요'); return false; } }
 function restore(k){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):null; }catch(e){ return null; } }
+function copyText(t){ try{ navigator.clipboard.writeText(t).then(()=>toast('복사했어요'),()=>toast('복사하지 못했어요. 직접 선택해 복사하세요')); }catch(e){ toast('복사하지 못했어요'); } }
+function today(){ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+window.copyText=copyText;
 
-/* 그림 불러오기: assets/[ID]_[종류].webp, 없으면 색 사각형으로 대체 */
-const IMG = {};
-let drawQueued = false;
-function img(path){
-  if(!path) return null;
-  if(!IMG[path]){ const i=new Image(); i.onload=()=>{i._ok=true; queueDraw();}; i.onerror=()=>{i._bad=true;}; i.src=path; IMG[path]=i; }
-  return IMG[path]._ok ? IMG[path] : null;
+/* ===================== 데이터 합치기 ===================== */
+const FILE_CUSTOM = window.CUSTOM_DATA || {gear:[],vehicles:[],brands:{}};
+let LOCAL = restore('rcp_local') || {gear:[],vehicles:[],brands:{}};
+let LOCAL_IMG = restore('rcp_img') || {};
+let LOCAL_LOGO = restore('rcp_logo') || {};
+let G={}, V={}, B={}, GROUPS={};
+/* 열림 그림 실측(그림 속 차체를 닫힌 그림과 맞춰 계산, cm). openDx·Dy = 열림 그림 중심 - 차체 중심 */
+const VEH_OPEN={"CAR-01":{"openW":273,"openL":399,"openDx":0,"openDy":20},"CAR-02":{"openW":323,"openL":471,"openDx":0,"openDy":14},"CAR-03":{"openW":300,"openL":537,"openDx":0,"openDy":27},"CAR-04":{"openW":324,"openL":533,"openDx":0,"openDy":14},"CAR-05":{"openW":208,"openL":653,"openDx":1,"openDy":68},"CAR-06":{"openW":325,"openL":581,"openDx":0,"openDy":20},"RV-01":{"openW":287,"openL":525,"openDx":43,"openDy":0},"RV-02":{"openW":286,"openL":550,"openDx":43,"openDy":0},"TRL-01":{"openW":251,"openL":421,"openDx":-5,"openDy":5},"TRL-02":{"openW":323,"openL":674,"openDx":-10,"openDy":0},"TRT-01":{"openW":529,"openL":400,"openDx":0,"openDy":0},"CRG-01":{"openW":152,"openL":240,"openDx":0,"openDy":0},"OPT-01":{"openW":98,"openL":235,"openDx":4,"openDy":10},"OPT-02":{"openW":101,"openL":259,"openDx":5,"openDy":13}};
+function rebuild(){
+  B = Object.assign({}, BRANDS, FILE_CUSTOM.brands||{}, LOCAL.brands||{});
+  G = {}; [GEAR, FILE_CUSTOM.gear||[], LOCAL.gear||[]].forEach((arr,i)=>arr.forEach(g=>{ G[g.id]=Object.assign({},g,{_src:i}); }));
+  V = {}; [VEHICLES, FILE_CUSTOM.vehicles||[], LOCAL.vehicles||[]].forEach((arr,i)=>arr.forEach(v=>{ V[v.id]=Object.assign({},v,{_src:i}); }));
+  Object.entries(VEH_OPEN).forEach(([id,o])=>{ if(V[id]) Object.assign(V[id],o); });
+  (FILE_CUSTOM.hide||[]).concat(LOCAL.hide||[]).forEach(id=>{ if(G[id]) G[id].hidden=true; });
+  GROUPS = {}; Object.values(G).filter(g=>!g.hidden).forEach(g=>{ const k=g.group||g.id; (GROUPS[k]=GROUPS[k]||[]).push(g.id); });
 }
-function custImg(id,kind){ const c=CUSTOM_IMG[id]; return c && c[kind] ? c[kind] : null; }
+rebuild();
+const tagOf=(g,t)=>!!(g&&g.tags&&g.tags.includes(t));
+const layerOf=g=>{ const l=g.layerOverride||(CATEGORIES[g.cat]||{}).layer||'item'; return l==='none'?'small':l; };
+Object.values(VEHICLE_KINDS).forEach(k=>k.place=true); // 모든 차량·루프박스도 사이트에 놓기
+const brandOf=k=>B[k]||{name:k||'',color:'#888'};
+const catName=k=>(CATEGORIES[k]||{name:k}).name;
+function packL(g){ if(g.pack&&g.pack.length===3) return g.pack[0]*g.pack[1]*g.pack[2]/1000; return Math.max(1,(g.kg||1)*6); }
+const estMark=(o,k)=>o.est&&o.est.includes(k)?'<span class="est">추정</span>':'';
+function priceHTML(o){ return `${won(o.price)}${!o.priceDate?'<span class="est">미확인</span>':o.priceSrc==='mall'?`<span class="mall">쇼핑몰가 ${esc((o.priceShop||'').split(/[ (]/)[0])} ${esc(o.priceDate.slice(5))}</span>`:`<span class="ok">공식가 ${esc(o.priceDate)}</span>`}`; }
+function variantsOf(id){ const g=G[id]; return g? GROUPS[g.group||g.id]||[id] : [id]; }
+
+/* ===================== 그림 ===================== */
 const PACK = window.ASSET_PACK || {};
-function pathOf(id,kind){
-  return custImg(id,kind) || PACK[`${id}_${kind}`] || (kind==='shop' && PACK[`${id}_top`]) || `assets/${id}_${kind}.webp`;
-}
-function sprite(id,kind){ return img(pathOf(id,kind)); }
-function shopSrc(id){ return pathOf(id,'shop'); }
-function queueDraw(){ if(drawQueued) return; drawQueued=true; requestAnimationFrame(()=>{ drawQueued=false; if(cur==='site') drawSite(); }); }
-
-/* ===================== 데이터 합치기 (시험 추가 장비 포함) ===================== */
-let CUSTOM = restore('rc_custom') || [];
-let CUSTOM_IMG = restore('rc_custom_img') || {};
-let G = {};
-function rebuildIndex(){
-  G = {};
-  GEAR.forEach(g=>G[g.id]=g);
-  CUSTOM.forEach(g=>{ g._custom=true; G[g.id]=g; });
-}
-rebuildIndex();
-const V = Object.fromEntries(VEHICLES.map(v=>[v.id,v]));
-const P = Object.fromEntries(PLACES.map(p=>[p.id,p]));
-const SITE = Object.fromEntries(SITES.map(s=>[s.id,s]));
-const tagOf = (g,t) => !!(g && g.tags && g.tags.includes(t));
-const layerOf = g => g.layerOverride || (CATEGORIES[g.cat]||{}).layer || 'item';
-const brandName = g => (BRANDS[g.brand]||{name:g.brand||''}).name;
-function packL(g){ if(g.pack) return g.pack[0]*g.pack[1]*g.pack[2]/1000; return Math.max(1,(g.kg||1)*6); }
-function estMark(obj,key){ return obj.est && obj.est.includes(key) ? '<span class="est">추정</span>' : ''; }
+const IMG = {};
+const HAS_PACK = Object.keys(PACK).length>50;
+const LOGO_BAD = new Set(); window.LOGO_BAD=LOGO_BAD;
+function pathOf(id,kind){ if(LOCAL_IMG[id]&&LOCAL_IMG[id][kind]) return LOCAL_IMG[id][kind]; const o=G[id]; if(o&&o.img) id=o.img; const r=(LOCAL_IMG[id]&&LOCAL_IMG[id][kind]) || PACK[`${id}_${kind}`] || (kind==='shop'&&PACK[`${id}_top`]); if(r) return r; return HAS_PACK?'':`assets/${id}_${kind}.webp`; } // 그림 묶음이 있으면 묶음에 없는 그림은 요청하지 않음
+function logoPath(k){ return LOCAL_LOGO[k] || `assets/logo/${k}.png`; }
+function loadImg(src){ if(!src) return null; if(!IMG[src]){ const i=new Image(); i.onload=()=>{i._ok=true; Board.redrawAll();}; i.onerror=()=>{i._bad=true;}; i.src=src; IMG[src]=i; } return IMG[src]._ok?IMG[src]:null; }
+const sprite=(id,kind)=>loadImg(pathOf(id,kind));
+function brandHTML(k){ const b=brandOf(k); return `<span class="brand">${LOGO_BAD.has(k)?'':`<img src="${logoPath(k)}" alt="" onload="this.nextElementSibling.style.display='none'" onerror="LOGO_BAD.add('${esc(k)}');this.remove()">`}<b>${esc(b.name)}</b></span>`; }
+function imgTag(id,kind,alt,style=''){ const fb=kind==='shop'?pathOf(id,'top'):pathOf(id,'shop'); const g=G[id]||V[id]||{}; if(!pathOf(id,kind)&&!fb) return `<div style="width:80%;height:70%;border-radius:8px;background:${esc(g.color||'#999')}"></div>`; return `<img src="${pathOf(id,kind)}" style="${style}" alt="" onerror="if(!this._t){this._t=1;this.src='${fb}'}else{this.outerHTML='<div style=&quot;width:80%;height:70%;border-radius:8px;background:${esc(g.color||'#999')}&quot;></div>'}">`; }
 
 /* ===================== 저장 상태 ===================== */
-function newGame(){
-  const owned={}, cons={};
-  RULES.startGear.forEach(id=>{ const g=G[id]; if(!g) return; if(g.consumable) cons[id]=(cons[id]||0)+(g.uses||1); else owned[id]=(owned[id]||0)+1; });
-  return { v:1, money:RULES.startMoney, owned, cons, vehicles:[RULES.startVehicle], license:false,
-    party:[{t:'M',h:PEOPLE.M.h},{t:'F',h:PEOPLE.F.h}], plan:{place:'mtn',site:'deckM',veh:RULES.startVehicle,trl:'',roof:'',bring:{}},
-    trip:null, stats:{trips:0,best:0,earned:0} };
+function newLayout(name){ return {id:'L'+Date.now().toString(36)+Math.random().toString(36).slice(2,5), name:name||'새 세팅', site:{preset:'deckM',w:400,d:600,floor:'deck',place:'mtn',power:true}, car:'CAR-01', trl:'', roof:'', extraL:120, items:[], uid:1}; }
+function defaults(){ const L=newLayout('기본 세팅'); return {v:2, party:[{t:'M',h:173,name:'아빠'},{t:'F',h:160,name:'엄마'}], owned:{}, wish:{}, compare:[], layouts:[L], cur:L.id, check:{}}; }
+let S = restore('rcp_state') || defaults();
+function save(){ store('rcp_state', S); }
+function resetAll(){ ask('저장된 세팅, 체크리스트, 보유·관심 표시를 모두 지울까요? (추가한 장비 데이터는 남아요)', ()=>{ S=defaults(); save(); go(); }); }
+window.resetAll=resetAll;
+const lay = () => S.layouts.find(l=>l.id===S.cur) || S.layouts[0];
+function syncPersons(L){
+  L.items = L.items.filter(e=>e.person===undefined || e.person<S.party.length);
+  S.party.forEach((p,i)=>{ if(!L.items.some(e=>e.person===i)) L.items.push({uid:L.uid++, person:i, x:60+i*55, y:L.site.d-60, rot:0}); });
 }
-let S = restore('rc_save') || newGame();
-function save(){ store('rc_save', S); $('#money').textContent = won(S.money); }
-function resetGame(){ ask('저장된 진행을 모두 지우고 처음부터 시작할까요?',()=>{ S=newGame(); save(); go('home'); toast('새 게임을 시작했어요'); }); }
 
 /* ===================== 화면 전환 ===================== */
-let cur='home';
-function go(s){
-  cur=s;
-  document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('on', e.id==='s-'+s));
-  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on', b.dataset.s===s));
-  ({home:renderHome, shop:renderShop, prep:renderPrep, site:renderSite, fire:renderFire, dev:renderDev})[s]?.();
-  window.scrollTo(0,0);
-}
-document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.s));
+let cur='set';
+function go(){ renderBrowse(); renderSet(); }
+window.go=go;
 
 /* ===================== 모달 ===================== */
-function openModal(html){ $('#modalBox').innerHTML = html + '<div style="text-align:right;margin-top:12px"><button class="btn alt" onclick="closeModal()">닫기</button></div>'; $('#modal').classList.add('on'); }
-let _ask=null;
-function ask(msg,fn){ _ask=fn; openModal(`<p style="font-size:16px">${msg}</p><button class="btn bad" onclick="const f=_ask;_ask=null;closeModal();f&&f()">확인</button>`); }
+function openModal(html,wide){ $('#modalBox').className='box'+(wide?' wide':''); $('#modalBox').innerHTML=html+'<div style="text-align:right;margin-top:12px"><button class="btn alt" onclick="closeModal()">닫기</button></div>'; $('#modal').classList.add('on'); }
 function closeModal(){ $('#modal').classList.remove('on'); }
-$('#modal').onclick = e => { if(e.target.id==='modal') closeModal(); };
+let _ask=null;
+function ask(msg,fn){ _ask=fn; openModal(`<p style="font-size:16px">${msg}</p><button class="btn bad" onclick="runAsk()">확인</button>`); }
+window.runAsk=()=>{ const f=_ask; _ask=null; closeModal(); f&&f(); };
+window.openModal=openModal; window.closeModal=closeModal;
+$('#modal').onclick=e=>{ if(e.target.id==='modal') closeModal(); };
 
-/* ===================== 홈 ===================== */
-function renderHome(){
-  const t=S.trip;
-  $('#homeTrip').innerHTML = t
-    ? `<h3>진행 중인 캠핑</h3><p>${P[t.place].name} · ${SITE[t.site].name}</p><div class="row"><button class="btn" onclick="go('site')">캠핑장으로</button><button class="btn alt" onclick="go('fire')">불멍</button><button class="btn alt bad" onclick="cancelTrip()">철수(취소)</button></div>`
-    : `<h3>진행 중인 캠핑 없음</h3><p class="muted">출발 준비에서 캠핑을 시작하세요.</p>`;
-  const ownedN = Object.values(S.owned).reduce((a,b)=>a+b,0);
-  $('#homeStats').innerHTML = `<h3>기록</h3><table class="spec"><tr><td>캠핑 횟수</td><td>${S.stats.trips}회</td></tr><tr><td>최고 점수</td><td>${S.stats.best}점</td></tr><tr><td>캠핑으로 번 돈</td><td>${won(S.stats.earned)}</td></tr><tr><td>보유 장비</td><td>${ownedN}개 · 차량 ${S.vehicles.length}대</td></tr></table>`;
-}
-function cancelTrip(){ ask('캠핑을 취소하고 철수할까요? 이용료는 돌려받지 못해요.',()=>{ S.trip=null; F.slotsInit=false; save(); renderHome(); }); }
-
-/* ===================== 상점 ===================== */
-let shopTab='tent';
-function renderShop(){
-  const tabs = Object.keys(CATEGORIES).map(k=>[k,CATEGORIES[k].name]).concat([['vehicle','차량'],['trailer','트레일러·루프박스']]);
-  $('#shopTabs').innerHTML = tabs.map(([k,n])=>`<button class="${k===shopTab?'on':''}" onclick="shopTab='${k}';renderShop()">${n}</button>`).join('');
-  let list;
-  if(shopTab==='vehicle') list = VEHICLES.filter(v=>v.kind==='car'||v.kind==='rv').map(v=>({...v,_veh:true}));
-  else if(shopTab==='trailer') list = VEHICLES.filter(v=>v.kind==='trailer'||v.kind==='roofbox').map(v=>({...v,_veh:true}));
-  else list = Object.values(G).filter(g=>g.cat===shopTab);
-  $('#shopGrid').innerHTML = list.map(g=>{
-    const own = g._veh ? (S.vehicles.includes(g.id)?'보유':'') : (g.consumable ? (S.cons[g.id]?`${S.cons[g.id]}회분`:'') : (S.owned[g.id]?`${S.owned[g.id]}개`:''));
-    const size = g._veh ? `${g.L}×${g.W}×${g.H}cm` : `${g.w}×${g.d}×${g.h}cm`;
-    return `<div class="item" onclick="showInfo('${g.id}')">${own?`<div class="own">${own}</div>`:''}
-      <div class="thumb">${thumbHTML(g)}</div>
-      <div class="br">${g._veh?'차량':brandName(g)}${g._custom?' · 시험추가':''}</div><div class="nm">${g.name}</div>
-      <div class="muted">${size}${g.cap?` · ${g.cap}인`:''}${g._veh&&g.cargo?` · 짐 ${g.cargo}L`:''}</div>
-      <div class="pr">${won(g.price)}${estMark(g,'price')}</div></div>`;
-  }).join('') || '<p class="muted">이 카테고리에 장비가 없어요.</p>';
-}
-function thumbHTML(g){
-  const kind = g._veh || V[g.id] ? 'side' : 'shop';
-  const src = pathOf(g.id, kind);
-  const fallbackTop = pathOf(g.id,'top');
-  return `<img src="${src}" onerror="if(!this._t){this._t=1;this.src='${fallbackTop}'}else{this.outerHTML='<div class=ph style=background:${g.color||'#999'}>그림 없음</div>'}">`;
-}
-function showInfo(id){
-  const g = G[id] || V[id]; const isV = !!V[id];
-  const rows = [];
-  if(isV){
-    rows.push(['크기(길이×폭×높이)', `${g.L}×${g.W}×${g.H}cm ${estMark(g,'L')}`]);
-    if(g.seats) rows.push(['승차', g.seats+'명']);
-    if(g.sleeps!==undefined) rows.push(['취침', g.sleeps+'명'+estMark(g,'sleeps')]);
-    if(g.cargo) rows.push(['짐칸', g.cargo+'L'+estMark(g,'cargo')]);
-    if(g.foldL) rows.push(['빈 좌석 1개 접으면', '+'+g.foldL+'L'+estMark(g,'foldL')]);
-    if(g.kind==='car'||g.kind==='rv') rows.push(['견인', g.tow?`가능 (최대 ${g.towKg}kg${estMark(g,'towKg')})`:'불가']);
-    if(g.gvw) rows.push(['총중량', g.gvw+'kg'+estMark(g,'gvw')+(g.gvw>750?' · 소형견인차 면허 필요':' · 보통면허 견인')]);
-  } else {
-    rows.push(['카테고리', CATEGORIES[g.cat]?.name||g.cat]);
-    rows.push(['펼친 크기', `${g.w}×${g.d}×${g.h}cm ${estMark(g,'w')}${estMark(g,'h')}`]);
-    if(g.inner) rows.push(['이너(실내)', `${g.inner.w}×${g.inner.d}×${g.inner.h}cm ${estMark(g,'inner')}`]);
-    if(g.cap) rows.push(['인원', g.cap+'인'+estMark(g,'cap')]);
-    if(g.kg) rows.push(['무게', g.kg+'kg'+estMark(g,'kg')]);
-    rows.push(['수납 부피', g.pack ? `${g.pack.join('×')}cm (${packL(g).toFixed(1)}L)` : `약 ${packL(g).toFixed(0)}L <span class="est">추정</span>`]);
-    if(g.consumable) rows.push(['사용 횟수', (g.uses||1)+'회분']);
-  }
-  rows.push(['가격', won(g.price)+estMark(g,'price')]);
-  if(g.ref) rows.push(['참고 실제 모델', `${g.ref.model}${g.ref.url?` · <a href="${g.ref.url}" target="_blank" rel="noopener">출처</a>`:''}<div class="muted">치수 출처 표시용 정보이며, 게임 속 이름은 가상입니다.</div>`]);
-  const ownN = isV ? (S.vehicles.includes(id)?1:0) : (g.consumable ? (S.cons[id]||0) : (S.owned[id]||0));
-  const kind = isV ? 'side' : 'shop';
-  const btns = isV
-    ? (ownN ? `<button class="btn alt" onclick="sellV('${id}')">되팔기 (${won(g.price*RULES.sellRate)})</button>` : `<button class="btn" onclick="buy('${id}')" ${S.money<g.price?'disabled':''}>구매 ${won(g.price)}</button>`)
-    : `<button class="btn" onclick="buy('${id}')" ${S.money<g.price?'disabled':''}>구매 ${won(g.price)}</button>${!g.consumable&&ownN?` <button class="btn alt" onclick="sell('${id}')">되팔기 (${won(g.price*RULES.sellRate)})</button>`:''}`;
-  openModal(`<div style="text-align:center;background:#f7f5f0;border-radius:10px;padding:8px"><img src="${pathOf(id,kind)}" style="max-height:180px;max-width:100%" onerror="this.src='${pathOf(id,'top')}'"></div>
-    <h2 style="margin-top:10px">${isV?'':brandName(g)+' '}${g.name}</h2>
-    <table class="spec">${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>
-    <p class="muted">보유: ${isV?(ownN?'있음':'없음'):(g.consumable?ownN+'회분':ownN+'개')}</p><div class="row">${btns}</div>`);
-}
-function buy(id){
-  const g=G[id]||V[id]; if(S.money<g.price){toast('게임머니가 부족해요');return;}
-  S.money-=g.price;
-  if(V[id]){ if(!S.vehicles.includes(id)) S.vehicles.push(id); }
-  else if(g.consumable) S.cons[id]=(S.cons[id]||0)+(g.uses||1);
-  else S.owned[id]=(S.owned[id]||0)+1;
-  save(); toast(`${g.name} 구매!`); showInfo(id); if(cur==='shop') renderShop();
-}
-function sell(id){
-  const g=G[id]; if(!S.owned[id]) return;
-  if(S.trip && (S.trip.bring[id]||0)>=S.owned[id]){ toast('캠핑에 가져간 장비는 팔 수 없어요'); return; }
-  S.owned[id]--; if(!S.owned[id]) delete S.owned[id]; S.money+=g.price*RULES.sellRate; save(); showInfo(id); renderShop();
-}
-function sellV(id){
-  if(S.trip && [S.trip.veh,S.trip.trl,S.trip.roof].includes(id)){ toast('캠핑 중인 차량은 팔 수 없어요'); return; }
-  if(S.vehicles.length<=1 && (V[id].kind==='car'||V[id].kind==='rv')){ toast('차량이 한 대는 있어야 해요'); return; }
-  S.vehicles=S.vehicles.filter(x=>x!==id); S.money+=V[id].price*RULES.sellRate; save(); showInfo(id); renderShop();
-}
-
-/* ===================== 출발 준비 ===================== */
-function renderPrep(){
-  const pl=S.plan;
-  // 가족
-  $('#partyBox').innerHTML = S.party.map((m,i)=>`<div class="row" style="margin-bottom:6px">
-    <select onchange="S.party[${i}].t=this.value;S.party[${i}].h=PEOPLE[this.value].h;save();renderPrep()">${Object.keys(PEOPLE).map(k=>`<option value="${k}" ${m.t===k?'selected':''}>${PEOPLE[k].label}</option>`).join('')}</select>
-    키 <input type="number" min="45" max="220" value="${m.h}" onchange="S.party[${i}].h=clamp(+this.value||100,45,220);save()">cm
-    <img src="${pathOf('CHAR-'+m.t,'front')}" style="height:${Math.round(m.h/4)}px;vertical-align:bottom">
-    ${S.party.length>1?`<button class="btn sm alt" onclick="S.party.splice(${i},1);save();renderPrep()">빼기</button>`:''}</div>`).join('')
-    + (S.party.length<8?`<button class="btn sm" onclick="S.party.push({t:'K',h:PEOPLE.K.h});save();renderPrep()">+ 가족 추가</button>`:'')
-    + `<label style="margin-left:12px;font-size:13px"><input type="checkbox" ${S.license?'checked':''} onchange="S.license=this.checked;save();renderPrep()"> 소형견인차 면허 있음</label>`;
-  // 장소
-  $('#placePick').innerHTML = PLACES.map(p=>`<div class="opt ${pl.place===p.id?'on':''}" onclick="S.plan.place='${p.id}';save();renderPrep()"><img src="${pathOf(p.bgDay,'bg')}"><b>${p.name}</b><div class="muted">이용료 ×${p.feeMul}</div></div>`).join('');
-  $('#placeNote').textContent = '💡 ' + P[pl.place].note;
-  // 사이트
-  $('#sitePick').innerHTML = SITES.map(s=>`<div class="opt ${pl.site===s.id?'on':''}" onclick="S.plan.site='${s.id}';save();renderPrep()"><b>${s.name}</b><div class="muted">${s.floor==='deck'?'데크(데크팩)':'파쇄석(단조팩)'}${s.car?' · 차량 진입':' · 차는 주차장'}${s.power?' · 전기':''}</div><div>${won(s.fee*P[pl.place].feeMul)}/박</div></div>`).join('');
-  // 차량
-  const cars = S.vehicles.filter(id=>['car','rv'].includes(V[id].kind));
-  const trls = S.vehicles.filter(id=>V[id].kind==='trailer');
-  const roofs = S.vehicles.filter(id=>V[id].kind==='roofbox');
-  if(!cars.includes(pl.veh)) pl.veh=cars[0];
-  if(pl.trl && !trls.includes(pl.trl)) pl.trl='';
-  if(pl.roof && !roofs.includes(pl.roof)) pl.roof='';
-  const optV = id=>`<div class="opt ${[pl.veh,pl.trl,pl.roof].includes(id)?'on':''}" onclick="pickV('${id}')"><img src="${pathOf(id,'side')}" style="object-fit:contain;background:#f7f5f0" onerror="this.src='${pathOf(id,'top')}'"><b>${V[id].name}</b><div class="muted">${V[id].seats?V[id].seats+'인승 · ':''}짐 ${V[id].cargo}L</div></div>`;
-  $('#vehBox').innerHTML = `<div class="pick">${cars.map(optV).join('')}</div>`
-    + (trls.length?`<h3 style="margin-top:10px">트레일러 (선택)</h3><div class="pick">${trls.map(optV).join('')}</div>`:'')
-    + (roofs.length?`<h3 style="margin-top:10px">루프박스 (선택)</h3><div class="pick">${roofs.map(optV).join('')}</div>`:'')
-    + `<p class="muted">차량·트레일러는 상점에서 살 수 있어요.</p>`;
-  renderLoad();
-}
-function pickV(id){
-  const k=V[id].kind, pl=S.plan;
-  if(k==='trailer') pl.trl = pl.trl===id?'':id;
-  else if(k==='roofbox') pl.roof = pl.roof===id?'':id;
-  else pl.veh=id;
-  save(); renderPrep();
-}
-function capacity(){
-  const pl=S.plan, v=V[pl.veh]; if(!v) return {L:0,txt:''};
-  const free = Math.max(0,(v.seats||0)-S.party.length);
-  let L = v.cargo + free*(v.foldL||0);
-  if(pl.trl) L += V[pl.trl].cargo; if(pl.roof) L += V[pl.roof].cargo;
-  return {L, free};
-}
-function renderLoad(){
-  const pl=S.plan, ownedIds=Object.keys(S.owned).filter(id=>G[id]);
-  // 기본값: 처음엔 모두 담기
-  ownedIds.forEach(id=>{ if(pl.bring[id]===undefined) pl.bring[id]=S.owned[id]; pl.bring[id]=Math.min(pl.bring[id],S.owned[id]); });
-  Object.keys(pl.bring).forEach(id=>{ if(!S.owned[id]) delete pl.bring[id]; });
-  const consIds=Object.keys(S.cons).filter(id=>S.cons[id]>0 && G[id]);
-  let used=0;
-  ownedIds.forEach(id=>used+=packL(G[id])*(pl.bring[id]||0));
-  consIds.forEach(id=>used+=packL(G[id])*Math.ceil(S.cons[id]/(G[id].uses||1)));
-  const cap=capacity();
-  const over = used>cap.L;
-  const v=V[pl.veh];
-  const rows = ownedIds.sort((a,b)=>Object.keys(CATEGORIES).indexOf(G[a].cat)-Object.keys(CATEGORIES).indexOf(G[b].cat)).map(id=>{
-    const g=G[id];
-    return `<div class="row" style="border-bottom:1px dashed var(--line);padding:4px 0"><img src="${shopSrc(id)}" style="height:32px;width:44px;object-fit:contain" onerror="this.style.visibility='hidden'"><div style="flex:1;font-size:13px"><b>${g.name}</b> <span class="muted">${CATEGORIES[g.cat].name} · ${packL(g).toFixed(0)}L${g.pack?'':'(추정)'}</span></div>
-    <input type="number" min="0" max="${S.owned[id]}" value="${pl.bring[id]||0}" onchange="S.plan.bring['${id}']=clamp(+this.value||0,0,${S.owned[id]});save();renderLoad()"> / ${S.owned[id]}</div>`;
-  }).join('');
-  $('#loadBox').innerHTML = `<div class="row" style="justify-content:space-between"><b>짐 부피 ${used.toFixed(0)}L / 적재 ${cap.L.toFixed(0)}L</b><span class="muted">${v?v.name:''} 기본 ${v?v.cargo:0}L + 빈 좌석 ${cap.free}개 접기${pl.trl?' + 트레일러':''}${pl.roof?' + 루프박스':''}</span></div>
-    <div class="gauge ${over?'over':''}" style="margin:6px 0 10px"><div style="width:${Math.min(100,used/cap.L*100||0)}%"></div></div>
-    ${over?'<p style="color:var(--bad);margin:4px 0">짐이 넘쳐요! 덜 가져가거나 더 큰 차·루프박스·트레일러를 쓰세요.</p>':''}
-    ${rows||'<p class="muted">보유한 장비가 없어요.</p>'}
-    <p class="muted">먹거리·장작은 보유한 만큼 모두 실어요 (${consIds.map(id=>G[id].name+' '+S.cons[id]+'회').join(', ')||'없음'}).</p>`;
-  renderDepart(over);
-}
-function prepProblems(over){
-  const pl=S.plan, v=V[pl.veh], s=SITE[pl.site], probs=[];
-  if(!v) probs.push('차량이 없어요');
-  if(v && S.party.length>(v.seats||0)) probs.push(`${v.name}는 ${v.seats}인승이에요 (가족 ${S.party.length}명)`);
-  if(over) probs.push('짐이 적재량을 넘어요');
-  if(v && v.kind==='rv' && pl.site!=='rv' && pl.site!=='auto') probs.push('캠핑카는 오토캠핑·카라반 사이트에서만 쓸 수 있어요');
-  if(pl.trl){
-    const t=V[pl.trl];
-    if(!v.tow) probs.push(`${v.name}는 견인할 수 없어요`);
-    else if(t.gvw>v.towKg) probs.push(`견인 가능 중량(${v.towKg}kg)보다 무거워요`);
-    if(t.gvw>750 && !S.license) probs.push('총중량 750kg 초과 트레일러: 소형견인차 면허가 필요해요');
-    if(t.id!=='CRG-01' && pl.site!=='rv' && pl.site!=='auto') probs.push('카라반·트레일러텐트는 오토캠핑·카라반 사이트에서만 펼칠 수 있어요');
-  }
-  const fee = s.fee*P[pl.place].feeMul;
-  if(S.money<fee) probs.push('이용료가 부족해요');
-  return {probs, fee};
-}
-function renderDepart(over){
-  const {probs,fee}=prepProblems(over);
-  $('#departBox').innerHTML = S.trip
-    ? `<p>이미 캠핑 중이에요. <button class="btn sm" onclick="go('site')">캠핑장으로</button></p>`
-    : `<div class="row" style="justify-content:space-between"><div><b>이용료 ${won(fee)}</b> <span class="muted">(${P[S.plan.place].name} · ${SITE[S.plan.site].name})</span></div>
-       <button class="btn" ${probs.length?'disabled':''} onclick="depart()">🚗 출발!</button></div>
-       ${probs.map(p=>`<div style="color:var(--bad);font-size:13px">⛔ ${p}</div>`).join('')}`;
-}
-function loadUsed(){
-  const pl=S.plan; let used=0;
-  Object.keys(S.owned).filter(id=>G[id]).forEach(id=>used+=packL(G[id])*(pl.bring[id]||0));
-  Object.keys(S.cons).filter(id=>S.cons[id]>0&&G[id]).forEach(id=>used+=packL(G[id])*Math.ceil(S.cons[id]/(G[id].uses||1)));
-  return used;
-}
-function depart(){
-  const over=loadUsed()>capacity().L; const {probs,fee}=prepProblems(over); if(probs.length) return;
-  F.slots=[null,null,null,null]; F.slotsInit=true; F.level=0;
-  const pl=S.plan; S.money-=fee;
-  const bring={}; Object.keys(pl.bring).forEach(id=>{ if(pl.bring[id]>0) bring[id]=pl.bring[id]; });
-  S.trip={ place:pl.place, site:pl.site, veh:pl.veh, trl:pl.trl, roof:pl.roof, bring, layout:[], fee, food:0, fireMoney:0, uid:1 };
-  initLayout();
-  save(); toast('캠핑장에 도착했어요! 텐트를 피칭해 보세요'); go('site');
-}
-
-/* ===================== 캠핑장 배치 ===================== */
-const MARGIN = 260;          // 사이트 둘레 보이는 범위(cm)
-let view = {night:false, roof:false, tarp:true, sel:null, drag:null, scale:1, ox:0, oy:0, walkT:0};
-function initLayout(){
-  const t=S.trip, s=SITE[t.site];
-  // 차량: 차량 진입 사이트면 사이트 안에, 아니면 주차장
-  if(s.car){
-    const v=V[t.veh]; t.layout.push({uid:t.uid++, id:v.id, veh:true, x:s.w-v.W/2-30, y:s.d-v.L/2-30, rot:0, open:false});
-    if(t.trl && t.trl!=='CRG-01'){ const r=V[t.trl]; t.layout.push({uid:t.uid++, id:r.id, veh:true, x:r.W/2+40, y:s.d-r.L/2-30, rot:0, open:false}); }
-  }
-  S.party.forEach((m,i)=>t.layout.push({uid:t.uid++, person:i, x:60+i*55, y:s.d-60, rot:0}));
-}
-function fp(e){ // footprint {w,d} in cm
-  if(e.person!==undefined){ const m=S.party[e.person]; const k=(m?m.h:170)/173; return {w:55*k, d:40*k}; }
-  if(e.veh){ const v=V[e.id]; let w=v.W, d=v.L; if(e.open && v.openW){ w=v.openW; d=v.openL||v.L; } return (e.rot%180)?{w:d,d:w}:{w,d}; }
-  const g=G[e.id]; if(!g) return {w:30,d:30};
-  return (e.rot%180)?{w:g.d,d:g.w}:{w:g.w,d:g.d};
-}
-function rectOf(e,extra=0){ const f=fp(e); return {x0:e.x-f.w/2-extra, y0:e.y-f.d/2-extra, x1:e.x+f.w/2+extra, y1:e.y+f.d/2+extra}; }
-const inter=(a,b)=>a.x0<b.x1-0.5 && b.x0<a.x1-0.5 && a.y0<b.y1-0.5 && b.y0<a.y1-0.5;
-const inside=(a,b)=>a.x0>=b.x0-0.5 && a.x1<=b.x1+0.5 && a.y0>=b.y0-0.5 && a.y1<=b.y1+0.5;
-const ptIn=(x,y,r)=>x>=r.x0&&x<=r.x1&&y>=r.y0&&y<=r.y1;
-function kindOf(e){ if(e.person!==undefined) return 'person'; if(e.veh) return 'veh'; const g=G[e.id]; return g? layerOf(g):'item'; }
-function placedCount(id){ return S.trip.layout.filter(e=>!e.veh&&e.person===undefined&&e.id===id).length; }
-
-function collisions(){
-  const t=S.trip, s=SITE[t.site], site={x0:0,y0:0,x1:s.w,y1:s.d}, bad={};
-  const L=t.layout;
-  const mark=(e,msg)=>{ (bad[e.uid]=bad[e.uid]||[]).push(msg); };
-  L.forEach(e=>{
-    const k=kindOf(e); if(k==='person') return;
-    const r=rectOf(e);
-    if(k==='tarp'){ if(!inside(r,{x0:-80,y0:-80,x1:s.w+80,y1:s.d+80})) mark(e,'타프가 사이트를 너무 벗어났어요'); return; }
-    if(!inside(r,site)) mark(e, s.floor==='deck'?'데크 밖으로 나갔어요':'사이트 밖으로 나갔어요');
+/* ===================== 왼쪽 목록: 장비·차량 ===================== */
+let bTab='gear', fBrand='', fCat='tent', vKind='';
+function renderBrowse(){ if(bTab==='veh') renderVehList(); else renderGearList(); }
+window.renderBrowse=renderBrowse;
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{ bTab=b.dataset.t; document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b)); $('#gearF').classList.toggle('hide',bTab!=='gear'); $('#vehF').classList.toggle('hide',bTab!=='veh'); $('#catGrid').scrollTop=0; renderBrowse(); });
+function renderGearList(){
+  const brands=[...new Set(Object.values(G).filter(g=>!g.hidden).map(g=>g.brand))].sort((a,b)=>(TARGET_BRANDS.indexOf(a)+1||99)-(TARGET_BRANDS.indexOf(b)+1||99)||brandOf(a).name.localeCompare(brandOf(b).name));
+  $('#fBrand').innerHTML=`<option value="">전체 브랜드</option>`+brands.map(k=>`<option value="${esc(k)}" ${fBrand===k?'selected':''}>${esc(brandOf(k).name)}</option>`).join('');
+  $('#catChips').innerHTML = `<button class="${fCat?'':'on'}" data-c="">전체</button>`+Object.keys(CATEGORIES).map(k=>`<button class="${fCat===k?'on':''}" data-c="${k}">${catName(k)}</button>`).join('');
+  $('#catChips').querySelectorAll('button').forEach(b=>b.onclick=()=>{ fCat=b.dataset.c; $('#catGrid').scrollTop=0; renderGearList(); });
+  const q=$('#q').value.trim().toLowerCase(), own=$('#fOwn').checked, wish=$('#fWish').checked;
+  let groups=Object.entries(GROUPS).map(([k,ids])=>({k,ids,g:G[ids[0]]})).filter(o=>{
+    const g=o.g;
+    if(fBrand && g.brand!==fBrand) return false;
+    if(fCat && g.cat!==fCat) return false;
+    if(own && !o.ids.some(i=>S.owned[i])) return false;
+    if(wish && !o.ids.some(i=>S.wish[i])) return false;
+    if(q && !(`${brandOf(g.brand).name} ${brandOf(g.brand).en||''} ${g.name} ${g.code||''}`.toLowerCase().includes(q))) return false;
+    return true;
   });
-  for(let i=0;i<L.length;i++) for(let j=i+1;j<L.length;j++){
-    const a=L[i], b=L[j], ka=kindOf(a), kb=kindOf(b);
+  const s=$('#sort').value;
+  if(s==='p1') groups.sort((a,b)=>(a.g.price||0)-(b.g.price||0));
+  if(s==='p2') groups.sort((a,b)=>(b.g.price||0)-(a.g.price||0));
+  if(s==='a1') groups.sort((a,b)=>a.g.w*a.g.d-b.g.w*b.g.d);
+  if(s==='a2') groups.sort((a,b)=>b.g.w*b.g.d-a.g.w*a.g.d);
+  $('#catCount').textContent=`${groups.length}개 모델 · 누르면 사이트에 놓여요`;
+  $('#catGrid').innerHTML = groups.map(({ids,g})=>{
+    const pick=ids.find(i=>S.owned[i])||g.id;
+    const fl=[ids.some(i=>S.owned[i])?'<span class="ok">보유</span>':'', ids.some(i=>S.wish[i])?'<span class="mall">관심</span>':''].join('');
+    return `<div class="bi" onclick="addGear('${esc(pick)}')"><div class="th">${imgTag(g.id,'shop')}</div>
+      <div class="tx">${brandHTML(g.brand)}${fl}<div class="nm">${esc(g.name)}${g.code?` <span class="muted">${esc(g.code)}</span>`:''}</div>
+      <div class="muted">${g.w}×${g.d}×${g.h}cm${g.cap?` · ${g.cap}인`:''}${g.kg?` · ${g.kg}kg`:''}</div>
+      ${ids.length>1?`<div class="sw">${ids.map(i=>`<i title="${esc(G[i].colorName||'')} 놓기" style="background:${esc(G[i].color||'#999')}" onclick="event.stopPropagation();addGear('${esc(i)}')"></i>`).join('')}</div>`:''}
+      <div class="pr">${priceHTML(g)}</div></div>
+      <button class="ib" title="정보" onclick="event.stopPropagation();showGear('${esc(g.id)}')">i</button><span class="add">＋ 놓기</span></div>`;
+  }).join('') || '<p class="muted">조건에 맞는 장비가 없어요.</p>';
+}
+['#q','#sort','#fOwn','#fWish'].forEach(s=>$(s).addEventListener('input',renderGearList));
+$('#fBrand').onchange=e=>{ fBrand=e.target.value; renderGearList(); };
+function renderVehList(){
+  const kinds=[...new Set(Object.values(V).map(v=>v.kind))];
+  $('#vehChips').innerHTML=`<button class="${vKind?'':'on'}" data-k="">전체</button>`+Object.keys(VEHICLE_KINDS).filter(k=>kinds.includes(k)).map(k=>`<button class="${vKind===k?'on':''}" data-k="${k}">${VEHICLE_KINDS[k].name}</button>`).join('');
+  $('#vehChips').querySelectorAll('button').forEach(b=>b.onclick=()=>{ vKind=b.dataset.k; renderVehList(); });
+  const list=Object.values(V).filter(v=>!vKind||v.kind===vKind);
+  $('#catCount').textContent=`${list.length}대 · 누르면 사이트에 놓여요`;
+  $('#catGrid').innerHTML=list.map(v=>`<div class="bi" onclick="addVeh('${esc(v.id)}')"><div class="th">${imgTag(v.id,'side')}</div>
+    <div class="tx">${brandHTML(v.brand)}<div class="nm">${esc(v.name)}</div><div class="muted">${(VEHICLE_KINDS[v.kind]||{}).name||v.kind} · ${v.L}×${v.W}×${v.H}cm</div>
+    <div class="muted">${[v.sleeps?`취침 ${v.sleeps}명`:'',v.seats?`승차 ${v.seats}명`:'',v.gvw?`총중량 ${v.gvw}kg`:'',license(v)].filter(Boolean).join(' · ')}</div><div class="pr">${priceHTML(v)}</div></div>
+    <button class="ib" title="정보" onclick="event.stopPropagation();showVeh('${esc(v.id)}')">i</button><span class="add">＋ 놓기</span></div>`).join('');
+}
+function showGear(id){
+  const g=G[id]; if(!g) return; const b=brandOf(g.brand); const vs=variantsOf(id);
+  const rows=[['카테고리',catName(g.cat)+(g.sub?` · ${esc(g.sub)}`:'')]];
+  if(g.code) rows.push(['모델코드',esc(g.code)]);
+  if(g.colorName) rows.push(['색상',esc(g.colorName)]);
+  rows.push(['펼친 크기',`${g.w}×${g.d}×${g.h}cm ${estMark(g,'w')}`]);
+  if(g.inner) rows.push(['이너',`${g.inner.w}×${g.inner.d}×${g.inner.h}cm${g.innerCount>1?` ×${g.innerCount}`:''} ${estMark(g,'inner')}`]);
+  if(g.vest) rows.push(['전실',`${g.vest.w}×${g.vest.d}cm`]);
+  if(g.doors) rows.push(['도어',esc(g.doors)]);
+  if(g.awning) rows.push(['어닝',`가능 · 약 ${g.awning}cm`]);
+  if(g.tarpLink) rows.push(['타프 연결',esc(g.tarpLink)]);
+  if(g.cap) rows.push(['인원',g.cap+'인'+estMark(g,'cap')]);
+  if(g.kg) rows.push(['무게',g.kg+'kg'+estMark(g,'kg')]);
+  rows.push(['수납',g.pack?`${g.pack.join('×')}cm (${packL(g).toFixed(1)}L)`:`약 ${packL(g).toFixed(0)}L <span class="est">추정</span>`]);
+  if(g.pegs) rows.push(['팩 / 스트링',`${g.pegs}개 / ${g.strings||'-'}개`]);
+  if(g.people) rows.push(['권장 설치 인원',g.people+'명']);
+  if(g.waterproof) rows.push(['내수압',esc(g.waterproof)+'mm']);
+  if(g.material) rows.push(['소재',esc(g.material)]);
+  rows.push(['가격',priceHTML(g)]);
+  if(g.priceSrc==='mall') rows.push(['가격 출처',`${esc(g.priceShop||'')} · ${esc(g.priceDate)}${g.priceUrl?` · <a href="${esc(g.priceUrl)}" target="_blank" rel="noopener">보기</a>`:''}<div class="muted">쇼핑몰 가격은 할인·시기에 따라 달라요</div>`]);
+  if(g.url) rows.push(['공식 페이지',`<a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.url.replace(/^https?:\/\//,'').slice(0,48))}</a>`]);
+  if(!g.url){ const q=encodeURIComponent(`${b.name} ${g.name} ${g.code||''}`.trim()); rows.push(['공식 페이지',`${b.url?`<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.name)} 홈페이지</a> · `:''}<a href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">검색</a>`]); }
+  if(g.note) rows.push(['메모',esc(g.note)]);
+  openModal(`<div style="text-align:center;background:#f7f5f0;border-radius:10px;padding:8px">${imgTag(id,'shop','', 'max-height:220px;max-width:100%')}</div>
+    <div style="margin-top:10px">${brandHTML(g.brand)}</div><h2 style="margin:4px 0 8px">${esc(g.name)}</h2>
+    ${vs.length>1?`<div class="sw" style="margin-bottom:8px">${vs.map(i=>`<i class="${i===id?'on':''}" title="${esc(G[i].colorName||'')}" style="background:${esc(G[i].color||'#999')}" onclick="showGear('${esc(i)}')"></i>`).join('')}</div>`:''}
+    <table class="spec">${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>
+    <div class="row" style="margin-top:12px">
+      <button class="btn ${S.owned[id]?'':'alt'}" onclick="toggleFlag('owned','${esc(id)}')">${S.owned[id]?'✓ 내 장비':'내 장비로 표시'}</button>
+      <button class="btn ${S.wish[id]?'warn':'alt'}" onclick="toggleFlag('wish','${esc(id)}')">${S.wish[id]?'★ 관심':'☆ 관심'}</button>
+      <button class="btn" onclick="closeModal();addGear('${esc(id)}')">사이트에 놓기</button>
+      <button class="btn alt" onclick="toggleCompare('${esc(id)}')">${S.compare.includes(id)?'비교 빼기':'비교 담기'}</button>
+    </div>`);
+}
+window.showGear=showGear;
+window.toggleFlag=(k,id)=>{ if(S[k][id]) delete S[k][id]; else S[k][id]=true; save(); showGear(id); renderBrowse(); renderSidePanels(); };
+window.toggleCompare=(id)=>{ const i=S.compare.indexOf(id); if(i>=0) S.compare.splice(i,1); else { if(S.compare.length>=4){ toast('비교는 4개까지예요'); return; } S.compare.push(id); } save(); updCmp(); if(G[id]) showGear(id); else showVeh(id); };
+function updCmp(){ $('#cmpBar').style.display=S.compare.length?'block':'none'; $('#cmpN').textContent=S.compare.length; }
+window.showCompare=()=>{
+  const items=S.compare.map(id=>G[id]||V[id]).filter(Boolean); if(!items.length) return;
+  const isV=o=>!!V[o.id]&&!G[o.id];
+  const R=[['그림',o=>imgTag(o.id,isV(o)?'side':'shop','','max-height:80px;max-width:120px')],['브랜드',o=>brandHTML(o.brand)],['모델',o=>`<b>${esc(o.name)}</b>`],['가격',o=>priceHTML(o)],
+    ['크기',o=>isV(o)?`${o.L}×${o.W}×${o.H}`:`${o.w}×${o.d}×${o.h}`],['바닥 면적',o=>isV(o)?((o.L*o.W/1e4).toFixed(1)+'㎡'):((o.w*o.d/1e4).toFixed(1)+'㎡')],
+    ['이너',o=>o.inner?`${o.inner.w}×${o.inner.d}×${o.inner.h}`:'-'],['인원',o=>o.cap||o.sleeps||'-'],['무게',o=>o.kg?o.kg+'kg':(o.gvw?o.gvw+'kg':'-')],['수납',o=>o.pack?o.pack.join('×'):'-'],['',o=>`<button class="btn sm alt" onclick="toggleCompare('${esc(o.id)}');showCompare()">빼기</button>`]];
+  openModal(`<h2>비교</h2><div class="scroll"><table class="spec cmp">${R.map(([n,f])=>`<tr><th>${n}</th>${items.map(o=>`<td>${f(o)}</td>`).join('')}</tr>`).join('')}</table></div>`,true);
+};
+
+/* ===================== 세팅: 레이아웃 관리 ===================== */
+function renderLaySel(sel){ sel.innerHTML=S.layouts.map(l=>`<option value="${l.id}" ${l.id===S.cur?'selected':''}>${esc(l.name)}</option>`).join(''); }
+$('#laySel').onchange=e=>{ S.cur=e.target.value; save(); renderSet(); };
+window.layNew=()=>{ const L=newLayout('세팅 '+(S.layouts.length+1)); S.layouts.push(L); S.cur=L.id; save(); renderSet(); };
+window.layDup=()=>{ const L=JSON.parse(JSON.stringify(lay())); L.id='L'+Date.now().toString(36); L.name+=' 복사'; S.layouts.push(L); S.cur=L.id; save(); renderSet(); };
+window.layRename=()=>{ openModal(`<h3>세팅 이름</h3><input type="text" id="nmIn" value="${esc(lay().name)}" style="width:100%"><div style="margin-top:8px"><button class="btn" onclick="lay_setName()">저장</button></div>`); };
+window.lay_setName=()=>{ const v=$('#nmIn').value.trim(); if(v){ lay().name=v; save(); } closeModal(); renderSet(); };
+window.layDel=()=>{ if(S.layouts.length<=1){ toast('세팅이 하나는 있어야 해요'); return; } ask(`"${esc(lay().name)}" 세팅을 지울까요?`,()=>{ S.layouts=S.layouts.filter(l=>l.id!==S.cur); S.cur=S.layouts[0].id; save(); renderSet(); }); };
+$('#sitePreset').innerHTML = SITES.map(s=>`<option value="${s.id}">${s.name}</option>`).join('')+'<option value="custom">직접 입력</option>';
+$('#sitePlace').innerHTML = PLACES.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
+$('#sitePreset').onchange=e=>{ const L=lay(), s=SITES.find(x=>x.id===e.target.value); L.site.preset=e.target.value; if(s){ L.site.w=s.w; L.site.d=s.d; L.site.floor=s.floor; L.site.power=s.power; } save(); renderSet(); };
+['#siteW','#siteD'].forEach((s,i)=>$(s).onchange=e=>{ const L=lay(); L.site[i?'d':'w']=clamp(+e.target.value||400,200,3000); L.site.preset='custom'; save(); renderSet(); });
+$('#siteFloor').onchange=e=>{ lay().site.floor=e.target.value; save(); renderSet(); };
+$('#sitePlace').onchange=e=>{ lay().site.place=e.target.value; save(); };
+$('#sitePower').onchange=e=>{ lay().site.power=e.target.checked; save(); renderSidePanels(); };
+
+/* ===================== 배치 엔진 ===================== */
+const MARGIN=250;
+function entObj(e){ return e.person!==undefined ? null : (e.veh ? V[e.id] : G[e.id]); }
+function kindOf(e){ if(e.person!==undefined) return 'person'; if(e.veh) return 'veh'; const g=G[e.id]; return g?layerOf(g):'item'; }
+function baseSize(e){ // 회전 전 크기
+  if(e.person!==undefined){ const m=S.party[e.person]; const k=(m?m.h:170)/173; return {w:55*k,d:40*k}; }
+  if(e.veh){ const v=V[e.id]||{W:180,L:450}; if(e.open&&v.openW) return {w:v.openW,d:v.openL||v.L}; return {w:v.W,d:v.L}; }
+  const g=G[e.id]; return g?{w:g.w,d:g.d}:{w:40,d:40};
+}
+function fp(e){ const b=baseSize(e); return (e.rot%180)?{w:b.d,d:b.w}:b; }
+function rectOf(e,ex=0){ const f=fp(e); return {x0:e.x-f.w/2-ex,y0:e.y-f.d/2-ex,x1:e.x+f.w/2+ex,y1:e.y+f.d/2+ex}; }
+const inter=(a,b)=>a.x0<b.x1-0.5&&b.x0<a.x1-0.5&&a.y0<b.y1-0.5&&b.y0<a.y1-0.5;
+const inside=(a,b)=>a.x0>=b.x0-0.5&&a.x1<=b.x1+0.5&&a.y0>=b.y0-0.5&&a.y1<=b.y1+0.5;
+const ptIn=(x,y,r)=>x>=r.x0&&x<=r.x1&&y>=r.y0&&y<=r.y1;
+function stringOf(e){ const k=kindOf(e); if(e.opt&&e.opt.string!==undefined) return +e.opt.string; return k==='tent'?RULES.stringTent:(k==='tarp'?RULES.stringTarp:0); }
+function awningRect(e){ // 어닝: 텐트 앞(회전 전 아래쪽)으로 펼침
+  const g=G[e.id]; if(!g||!g.awning||!(e.opt&&e.opt.awning)) return null;
+  const aw=Math.min(g.w, g.awningW||g.w*0.7), al=g.awning;
+  const local={x0:-aw/2,y0:g.d/2,x1:aw/2,y1:g.d/2+al};
+  const r=((e.rot%360)+360)%360; const rotP=(x,y)=>r===90?[-y,x]:r===180?[-x,-y]:r===270?[y,-x]:[x,y];
+  const a=rotP(local.x0,local.y0), b=rotP(local.x1,local.y1);
+  return {x0:e.x+Math.min(a[0],b[0]),y0:e.y+Math.min(a[1],b[1]),x1:e.x+Math.max(a[0],b[0]),y1:e.y+Math.max(a[1],b[1])};
+}
+function collisions(L){
+  const s=L.site, site={x0:0,y0:0,x1:s.w,y1:s.d}, bad={}, I=L.items;
+  const mark=(e,m)=>{ (bad[e.uid]=bad[e.uid]||[]).push(m); };
+  I.forEach(e=>{ const k=kindOf(e); if(k==='person') return; const r=rectOf(e);
+    if(k==='tarp'){ return; }
+    if(k==='veh' && !inside(r,site)) return; // 차는 사이트 밖(주차장)도 허용
+    if(!inside(r,site)) mark(e, s.floor==='deck'?'데크 밖으로 나감':'사이트 밖으로 나감'); });
+  for(let i=0;i<I.length;i++) for(let j=i+1;j<I.length;j++){
+    const a=I[i], b=I[j], ka=kindOf(a), kb=kindOf(b);
     if([ka,kb].some(k=>k==='person'||k==='tarp')) continue;
     const ra=rectOf(a), rb=rectOf(b); if(!inter(ra,rb)) continue;
-    if(ka==='ground'||kb==='ground') { // 바닥 깔개: 차량과만 충돌
-      if(ka==='veh'||kb==='veh'){ mark(a,'차와 겹쳐요'); mark(b,'차와 겹쳐요'); }
-      continue; }
-    const pair=(x,kx,rx,y,ky,ry)=>{ // x가 tent일 때
-      if(kx!=='tent') return false;
-      if(ky==='tent'){ mark(x,'텐트끼리 겹쳐요'); mark(y,'텐트끼리 겹쳐요'); return true; }
-      if(ky==='veh'){ mark(x,'차와 겹쳐요'); mark(y,'텐트와 겹쳐요'); return true; }
-      if(G[y.id] && G[y.id].cat==='fire'){ mark(y,'텐트 안에는 화로대를 둘 수 없어요'); return true; }
-      if(!inside(ry,rx)){ mark(y,'텐트 벽에 걸쳐 있어요'); }
-      return true;
-    };
+    if(ka==='ground'||kb==='ground'){ if(ka==='veh'||kb==='veh'){ mark(a,'차와 겹침'); mark(b,'차와 겹침'); } continue; }
+    const pair=(x,kx,rx,y,ky,ry)=>{ if(kx!=='tent') return false;
+      if(ky==='tent'){ mark(x,'텐트끼리 겹침'); mark(y,'텐트끼리 겹침'); return true; }
+      if(ky==='veh'){ mark(x,'차와 겹침'); mark(y,'텐트와 겹침'); return true; }
+      if(G[y.id]&&G[y.id].cat==='fire'){ mark(y,'텐트 안 화로대'); return true; }
+      if(!inside(ry,rx)) mark(y,'텐트 벽에 걸침'); return true; };
     if(pair(a,ka,ra,b,kb,rb)||pair(b,kb,rb,a,ka,ra)) continue;
-    const onTable=(x,kx,rx,y,ky,ry)=> kx==='small' && G[y.id] && G[y.id].cat==='table' && inside(rx,ry);
-    if(onTable(a,ka,ra,b,kb,rb)||onTable(b,kb,rb,a,ka,ra)) continue;
+    const onTable=(kx,rx,y,ry)=>kx==='small'&&G[y.id]&&['table','storage'].includes(G[y.id].cat)&&inside(rx,ry);
+    if(onTable(ka,ra,b,rb)||onTable(kb,rb,a,ra)) continue;
     if(ka==='small'&&kb==='small') continue;
-    mark(a,'다른 장비와 겹쳐요'); mark(b,'다른 장비와 겹쳐요');
+    mark(a,'다른 장비와 겹침'); mark(b,'다른 장비와 겹침');
   }
   return bad;
 }
-function containerTent(e){ const r=rectOf(e); return S.trip.layout.find(x=>x!==e && kindOf(x)==='tent' && inside(r,rectOf(x))); }
-function tallest(){ return S.party.reduce((m,p)=>Math.max(m,p.h),0); }
-function has(tag){ const b=S.trip.bring; return Object.keys(b).some(id=>b[id]>0 && tagOf(G[id],tag)); }
+function containerTent(L,e){ const r=rectOf(e); return L.items.find(x=>x!==e&&kindOf(x)==='tent'&&inside(r,rectOf(x))); }
+const tallest=()=>S.party.reduce((m,p)=>Math.max(m,p.h),0);
 
-function evaluate(){
-  const t=S.trip, s=SITE[t.site], pl=P[t.place], L=t.layout, out=[], bad=collisions();
-  let score=50, blocks=0;
-  const add=(lvl,msg,pt=0)=>{ out.push([lvl,msg]); score+=pt; if(lvl==='bad') blocks++; };
-  const items=L.filter(e=>!e.veh && e.person===undefined).map(e=>({e,g:G[e.id]})).filter(o=>o.g);
-  const tents=items.filter(o=>o.g.cat==='tent');
-  const party=S.party.length;
-  // 겹침
-  const nBad=Object.keys(bad).length;
-  if(nBad) add('bad',`배치 문제 ${nBad}건: ${[...new Set(Object.values(bad).flat())].join(', ')}`);
+function evaluate(L){
+  const s=L.site, pl=PLACES.find(p=>p.id===s.place)||PLACES[0], out=[], bad=collisions(L);
+  const add=(l,m)=>out.push([l,m]);
+  const items=L.items.filter(e=>!e.veh&&e.person===undefined).map(e=>({e,g:G[e.id]})).filter(o=>o.g);
+  const tents=items.filter(o=>o.g.cat==='tent'), party=S.party.length;
+  const nb=Object.keys(bad).length; if(nb) add('bad',`배치 문제 ${nb}건: ${[...new Set(Object.values(bad).flat())].join(', ')}`);
+  // 스트링
+  items.forEach(o=>{ const st=stringOf(o.e); if(!st) return; const r=rectOf(o.e,st); if(!inside(r,{x0:0,y0:0,x1:s.w,y1:s.d})) add('warn',`${o.g.name}: 스트링 ${st}cm 범위가 ${s.floor==='deck'?'데크':'사이트'} 밖으로 나가요 (팩 위치 확인)`); });
   // 잠자리
   let sleepCap=tents.reduce((a,o)=>a+(o.g.cap||0),0);
-  L.filter(e=>e.veh).forEach(e=>{ const v=V[e.id]; if(v.kind==='rv'||v.kind==='trailer') sleepCap+= (v.id==='TRT-01'&&!e.open)?0:(v.sleeps||0); });
-  if(!tents.length && s.car){ const v=V[t.veh]; if(v.kind==='car' && v.sleeps) { sleepCap+=v.sleeps; if(v.sleeps) add('info',`차박 가능 인원 ${v.sleeps}명 (${v.name})`); } }
-  if(sleepCap>=party) add('ok',`잠자리 ${sleepCap}명분 (가족 ${party}명)`,10); else add('bad',`잠잘 곳이 부족해요: ${sleepCap}명분 / 가족 ${party}명`);
-  // 침구
-  const bedCap=items.filter(o=>o.g.cat==='mat').reduce((a,o)=>a+(o.g.cap||1),0);
-  const bagCap=items.filter(o=>o.g.cat==='sleep'&&o.g.cap).reduce((a,o)=>a+(o.g.cap||1),0);
-  const rvBeds=L.filter(e=>e.veh&&['rv','trailer'].includes(V[e.id].kind)).reduce((a,e)=>a+(V[e.id].sleeps||0),0);
-  if(bedCap+rvBeds>=party) add('ok','매트 충분',5); else add('warn',`매트가 부족해요 (${bedCap+rvBeds}/${party})`,-5);
-  if(bagCap+rvBeds>=party) add('ok','침낭 충분',5); else add(pl.cold>=3?'warn':'info',`침낭 ${bagCap+rvBeds}/${party}${pl.cold>=3?' · 밤이 추운 곳이에요':''}`,pl.cold>=3?-8:-2);
-  // 키 vs 이너 높이
-  const H=tallest();
-  tents.forEach(o=>{ const ih=o.g.inner?o.g.inner.h:o.g.h; const who=S.party.filter(p=>p.h+5>ih).map(p=>PEOPLE[p.t].name+'('+p.h+')');
-    if(who.length) add('info',`${o.g.name} 이너 높이 ${ih}cm: ${who.join(', ')}은 허리를 숙여야 해요`); else add('ok',`${o.g.name}: 가족 모두 서서 생활 가능 (이너 ${ih}cm)`,3); });
+  L.items.filter(e=>e.veh).forEach(e=>{ const v=V[e.id]; if(v&&v.kind!=='car'&&v.sleeps) sleepCap+=(v.kind==='trailertent'&&!e.open)?0:v.sleeps; });
+  if(sleepCap>=party) add('ok',`잠자리 ${sleepCap}명분 (가족 ${party}명)`); else add(tents.length?'bad':'info',`잠자리 ${sleepCap}명분 / 가족 ${party}명`);
+  const bedCap=items.filter(o=>o.g.cat==='mat').reduce((a,o)=>a+(o.g.cap||1),0), bagCap=items.filter(o=>o.g.cat==='sleep'&&o.g.cap).reduce((a,o)=>a+(o.g.cap||1),0);
+  if(tents.length){ add(bedCap>=party?'ok':'warn',`매트 ${bedCap}/${party}명분`); add(bagCap>=party?'ok':(pl.cold>=3?'warn':'info'),`침낭 ${bagCap}/${party}명분`); }
+  // 키
+  tents.forEach(o=>{ const ih=o.g.inner?o.g.inner.h:o.g.h; const who=S.party.filter(p=>p.h+5>ih).map(p=>`${esc(p.name)}(${p.h})`);
+    add(who.length?'info':'ok', who.length?`${esc(o.g.name)} 이너 ${ih}cm: ${who.join(', ')}은 허리를 숙여요`:`${esc(o.g.name)}: 모두 서서 생활 가능 (이너 ${ih}cm)`); });
+  // 타프 높이
+  items.filter(o=>o.g.cat==='tarp').forEach(o=>{ const h=+(o.e.opt&&o.e.opt.pole)||RULES.tarpPole; if(h<tallest()+15) add('info',`${esc(o.g.name)} 폴 ${h}cm: 가장 큰 가족(${tallest()}cm)이 지나가기 낮아요`); else add('ok',`${esc(o.g.name)} 폴 높이 ${h}cm`); });
   // 의자·테이블
   const chairs=items.filter(o=>o.g.cat==='chair').length, need=S.party.filter(p=>p.t!=='B').length;
-  if(chairs>=need) add('ok',`의자 ${chairs}개`,4); else add('warn',`의자가 부족해요 (${chairs}/${need})`,-3);
-  if(items.some(o=>o.g.cat==='table')) add('ok','테이블 있음',3); else add('warn','테이블이 없어요',-3);
-  // 피칭 도구
-  const needPeg = tents.length || items.some(o=>o.g.cat==='tarp');
-  if(needPeg){
-    if(!has('hammer')) add('bad','망치를 안 가져왔어요');
-    if(s.floor==='deck' && !has('deckpeg')) add('bad','데크에는 데크팩이 필요해요');
-    if(s.floor!=='deck' && !has('groundpeg')) add('bad','파쇄석에는 단조팩이 필요해요');
-  }
-  if(pl.wind>=3 && needPeg){ if(t.bring['ROPE-01']) add('ok','바람 대비 스트링 보강',5); else add('warn','바닷가는 바람이 세요: 스트링 묶음이 있으면 좋아요',-4); }
-  // 화로대 규칙
+  add(chairs>=need?'ok':'warn',`의자 ${chairs}/${need}개`);
+  if(!items.some(o=>o.g.cat==='table')) add('warn','테이블이 없어요');
+  // 화로대
   const fires=items.filter(o=>o.g.cat==='fire');
-  fires.forEach(o=>{
-    const r=rectOf(o.e);
-    if(s.floor==='deck'){
-      const mat=items.find(m=>tagOf(m.g,'fireproof') && inside(r,rectOf(m.e)));
-      if(mat) add('ok',`${o.g.name}: 방염매트 위에 있어요`,6); else add('bad',`${o.g.name}: 데크 위 화로대는 방염매트 위에 두세요`);
-    }
-    tents.forEach(tn=>{ const tr=rectOf(tn.e); const dx=Math.max(tr.x0-r.x1,r.x0-tr.x1,0), dy=Math.max(tr.y0-r.y1,r.y0-tr.y1,0); const dist=Math.hypot(dx,dy);
-      if(dist<RULES.fireToTent) add('warn',`${o.g.name}이 ${tn.g.name}와 ${Math.round(dist)}cm로 가까워요 (불티 주의, ${RULES.fireToTent}cm 이상 권장)`,-6); });
-    items.filter(x=>x.g.cat==='tarp').forEach(tp=>{ if(ptIn(o.e.x,o.e.y,rectOf(tp.e))) add('warn',`${o.g.name}이 타프 아래에 있어요 (불티로 구멍이 날 수 있어요)`,-5); });
+  fires.forEach(o=>{ const r=rectOf(o.e);
+    if(s.floor==='deck'){ const mat=items.find(m=>tagOf(m.g,'fireproof')&&inside(r,rectOf(m.e))); add(mat?'ok':'warn', mat?`${esc(o.g.name)}: 방염매트 위`:`${esc(o.g.name)}: 데크 위에서는 방염매트 위에 두세요`); }
+    tents.forEach(t=>{ const tr=rectOf(t.e); const dx=Math.max(tr.x0-r.x1,r.x0-tr.x1,0), dy=Math.max(tr.y0-r.y1,r.y0-tr.y1,0), d=Math.hypot(dx,dy); if(d<RULES.fireToTent) add('warn',`${esc(o.g.name)}–${esc(t.g.name)} ${Math.round(d)}cm (1.5m 이상 권장)`); });
+    items.filter(x=>x.g.cat==='tarp').forEach(t=>{ if(ptIn(o.e.x,o.e.y,rectOf(t.e))) add('warn',`${esc(o.g.name)}이 타프 아래예요 (불티)`); });
+    L.items.forEach(t=>{ const a=awningRect(t); if(a&&ptIn(o.e.x,o.e.y,a)) add('warn',`${esc(o.g.name)}이 어닝 아래예요 (불티)`); });
   });
-  if(!fires.length) add('info','화로대가 없으면 불멍·숯불구이를 못 해요');
-  // 난로·일산화탄소
-  items.filter(o=>tagOf(o.g,'heater')).forEach(o=>{
-    const tn=containerTent(o.e);
-    if(tn){ const co=items.find(c=>tagOf(c.g,'co') && containerTent(c.e)===tn);
-      if(co) add('ok',`${o.g.name}: 같은 텐트에 일산화탄소 경보기 있음`,8); else add('bad',`${o.g.name}이 텐트 안에 있는데 일산화탄소 경보기가 없어요 (질식 위험)`); }
-    else add('info',`${o.g.name}이 텐트 밖에 있어요`);
-  });
-  if(items.some(o=>tagOf(o.g,'ext'))) add('ok','소화기 비치',6); else if(fires.length||items.some(o=>tagOf(o.g,'heater'))) add('warn','불을 쓰는데 소화기가 없어요',-4);
-  // 조명
-  if(items.some(o=>tagOf(o.g,'light'))) add('ok','랜턴 있음',4); else add('warn','밤을 밝힐 랜턴이 없어요',-5);
-  // 그늘
-  if((t.place==='valley'||t.place==='sea')){ if(items.some(o=>o.g.cat==='tarp')) add('ok','타프 그늘 (여름 보너스)',6); else add('info','타프가 있으면 그늘 보너스'); }
-  // 전기장판은 전기 사이트에서만
-  items.filter(o=>tagOf(o.g,'eheater')).forEach(o=>{ if(s.power) add('ok','전기장판 사용 (전기 사이트)',4); else add('warn','이 사이트는 전기가 없어 전기장판을 못 써요',-2); });
-  // 장소 보너스
-  if(t.place==='lake') add('info','호숫가 노을 불멍 보너스');
-  score = clamp(Math.round(score + (t.food||0)/1000), 0, 150);
-  return {out, bad, blocks, score};
+  // 난로
+  items.filter(o=>tagOf(o.g,'heater')).forEach(o=>{ const t=containerTent(L,o.e); if(!t) return; const co=items.find(c=>tagOf(c.g,'co')&&containerTent(L,c.e)===t); add(co?'ok':'bad', co?`${esc(o.g.name)}: 같은 텐트에 일산화탄소 경보기 있음`:`${esc(o.g.name)}이 텐트 안에 있는데 일산화탄소 경보기가 없어요`); });
+  items.filter(o=>tagOf(o.g,'eheater')).forEach(o=>{ if(!s.power) add('warn','전기 없는 사이트예요: 전기장판 사용 불가'); });
+  if((fires.length||items.some(o=>tagOf(o.g,'heater')))&&!items.some(o=>tagOf(o.g,'ext'))) add('warn','불을 쓰는데 소화기가 없어요');
+  if(!items.some(o=>tagOf(o.g,'light'))) add('info','랜턴이 없어요');
+  add('info', s.floor==='deck'?'데크: 데크팩·망치 필요':'파쇄석·잔디: 단조팩·망치 필요');
+  if(pl.wind>=3) add('info','바람이 강한 곳: 스트링 보강');
+  return {out,bad};
 }
 
-function renderSite(){
-  const t=S.trip;
-  $('#siteNone').style.display=t?'none':'block'; $('#siteMain').style.display=t?'block':'none';
-  if(!t) return;
-  $('#siteTitle').textContent = `${P[t.place].name} · ${SITE[t.site].name}`;
-  $('#btnNight').textContent = view.night?'☀️ 낮 보기':'🌙 밤 보기';
-  $('#btnRoof').textContent = view.roof?'텐트 투시':'텐트 지붕';
-  $('#btnTarp').textContent = view.tarp?'타프 숨기기':'타프 보이기';
-  renderPalette(); renderSel(); resizeSite(); renderChecks();
+/* ===================== 보드(캔버스) ===================== */
+class Board{
+  constructor(cv,mode){ this.cv=cv; this.cx=cv.getContext('2d'); this.mode=mode; this.sel=null; this.drag=null; this.night=false; this.roof=false; this.tarp=true; this.grid=true; this.logo=true; this.walkT=0; this.k=1;
+    Board.all.push(this);
+    cv.addEventListener('pointerdown',e=>this.down(e)); cv.addEventListener('pointermove',e=>this.move(e));
+    const up=()=>this.up(); cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up); }
+  static redrawAll(){ Board.all.forEach(b=>{ if(b.cv.offsetParent) b.draw(); }); }
+  resize(){ const L=lay(), s=L.site; const W=Math.min(this.cv.parentElement.clientWidth, document.documentElement.clientWidth-24);
+    const tw=s.w+MARGIN*2, td=s.d+MARGIN*2, maxH=Math.max(340,window.innerHeight*0.8);
+    const sc=Math.min(W/tw, maxH/td), dpr=window.devicePixelRatio||1;
+    this.cv.style.width=(tw*sc)+'px'; this.cv.style.height=(td*sc)+'px'; this.cv.width=Math.round(tw*sc*dpr); this.cv.height=Math.round(td*sc*dpr);
+    this.k=sc*dpr; this.css=sc; this.dpr=dpr; this.draw(); }
+  W2C(x,y){ return [(x+MARGIN)*this.k,(y+MARGIN)*this.k]; }
+  tile(id,x,y,w,h,fb,cm){ const cx=this.cx, i=sprite(id,'tile'); if(i){ cx.save(); cx.beginPath(); cx.rect(x,y,w,h); cx.clip(); const st=cm*this.k; for(let yy=y;yy<y+h;yy+=st) for(let xx=x;xx<x+w;xx+=st) cx.drawImage(i,xx,yy,st+1,st+1); cx.restore(); } else { cx.fillStyle=fb; cx.fillRect(x,y,w,h); } }
+  draw(){
+    const L=lay(), s=L.site, pl=PLACES.find(p=>p.id===s.place)||PLACES[0], cx=this.cx, k=this.k;
+    cx.setTransform(1,0,0,1,0,0); cx.clearRect(0,0,this.cv.width,this.cv.height);
+    this.tile(pl.edge,0,0,this.cv.width,this.cv.height,'#7a8f6a',150);
+    const [sx,sy]=this.W2C(0,0), fl=s.floor;
+    cx.fillStyle='#0003'; cx.fillRect(sx+6,sy+6,s.w*k,s.d*k);
+    this.tile(fl==='deck'?'TILE-01':fl==='gravel'?'TILE-02':'TILE-03',sx,sy,s.w*k,s.d*k,fl==='deck'?'#a77b50':fl==='gravel'?'#9a9a9a':'#6f8d4f',fl==='deck'?100:80);
+    cx.strokeStyle=fl==='deck'?'#5a3d22':'#444'; cx.lineWidth=3; cx.strokeRect(sx,sy,s.w*k,s.d*k);
+    if(this.grid){ cx.strokeStyle='#ffffff40'; cx.lineWidth=1; for(let x=100;x<s.w;x+=100){ cx.beginPath(); cx.moveTo(sx+x*k,sy); cx.lineTo(sx+x*k,sy+s.d*k); cx.stroke(); } for(let y=100;y<s.d;y+=100){ cx.beginPath(); cx.moveTo(sx,sy+y*k); cx.lineTo(sx+s.w*k,sy+y*k); cx.stroke(); } }
+    cx.fillStyle='#fff'; cx.font=`${12*this.dpr}px sans-serif`; cx.textAlign='center'; cx.fillText(`${s.w/100}m`, sx+s.w*k/2, sy-6*this.dpr);
+    cx.save(); cx.translate(sx-8*this.dpr,sy+s.d*k/2); cx.rotate(-Math.PI/2); cx.fillText(`${s.d/100}m`,0,0); cx.restore(); cx.textAlign='left';
+    const bad=this.mode==='edit'?collisions(L):{};
+    const ord={ground:1,tent:this.roof?6:2,veh:2.5,item:3,small:4,person:7,tarp:8};
+    [...L.items].sort((a,b)=>(ord[kindOf(a)]||3)-(ord[kindOf(b)]||3)).forEach(e=>this.ent(e,bad));
+    if(this.night) this.nightLayer();
+    if(this.mode==='camp' && Fire.lit) this.flames();
+  }
+  ent(e,bad){
+    const L=lay(), cx=this.cx, k=this.k, kd=kindOf(e), f=fp(e), b=baseSize(e);
+    if(kd==='tarp'&&!this.tarp) return;
+    const [px,py]=this.W2C(e.x,e.y);
+    cx.save(); cx.translate(px,py);
+    const st=this.mode==='edit'?stringOf(e):0;
+    if(st){ const m=st*k; cx.setLineDash([6,5]); cx.strokeStyle='#ffffffa0'; cx.lineWidth=1.4; cx.strokeRect(-f.w*k/2-m,-f.d*k/2-m,f.w*k+2*m,f.d*k+2*m); cx.setLineDash([]); }
+    if(kd!=='ground'&&kd!=='person'&&kd!=='tarp'){ cx.fillStyle='#0002'; cx.fillRect(-f.w*k/2+4,-f.d*k/2+4,f.w*k,f.d*k); }
+    cx.rotate(e.rot*Math.PI/180);
+    const g=G[e.id];
+    // 어닝
+    if(g&&g.awning&&e.opt&&e.opt.awning){ const aw=Math.min(g.w,g.awningW||g.w*0.7); cx.fillStyle=(g.color||'#887')+'aa'; cx.fillRect(-aw*k/2,b.d*k/2,aw*k,g.awning*k); cx.strokeStyle='#0005'; cx.strokeRect(-aw*k/2,b.d*k/2,aw*k,g.awning*k); }
+    let im=null;
+    if(e.person!==undefined) im=this.personSprite(e);
+    else if(e.veh) im=sprite(e.id,e.open?'open':'top')||sprite(e.id,'top');
+    else im=sprite(e.id,'top');
+    let alpha=1; if(kd==='tarp') alpha=.62; if(kd==='tent'&&!this.roof&&L.items.some(x=>x!==e&&containerTent(L,x)===e)) alpha=.5;
+    cx.globalAlpha=alpha;
+    if(e.person!==undefined){ if(im){ const h=b.d*k*1.6, w=h*im.width/im.height; cx.drawImage(im,-w/2,-h/2,w,h); } else { cx.fillStyle='#e7b98a'; cx.beginPath(); cx.arc(0,0,b.w*k/2,0,7); cx.fill(); } }
+    else if(im){ const ip=im.height>=im.width, fpP=b.d>=b.w;
+      if(!e.veh&&ip!==fpP&&Math.abs(im.width-im.height)/Math.max(im.width,im.height)>0.15){ cx.save(); cx.rotate(Math.PI/2); cx.drawImage(im,-b.d*k/2,-b.w*k/2,b.d*k,b.w*k); cx.restore(); }
+      else cx.drawImage(im,-b.w*k/2,-b.d*k/2,b.w*k,b.d*k); }
+    else this.fallback(e,b);
+    cx.globalAlpha=1;
+    // 로고
+    if(this.logo&&g&&['tent','tarp','cooler','table','chair'].includes(g.cat)){ const lg=loadImg(logoPath(g.brand)); if(lg){ const lw=Math.min(b.w*0.32, 90)*k, lh=lw*lg.height/lg.width; cx.globalAlpha=.9; cx.drawImage(lg,-lw/2,b.d*k/2-lh-6*this.dpr,lw,lh); cx.globalAlpha=1; } }
+    if(e.person!==undefined&&this.mode==='camp'){ cx.rotate(-e.rot*Math.PI/180); cx.fillStyle='#000a'; cx.font=`${11*this.dpr}px sans-serif`; cx.textAlign='center'; const nm=S.party[e.person]?S.party[e.person].name:''; const tw=cx.measureText(nm).width+8; cx.fillRect(-tw/2,b.d*k*0.9,tw,15*this.dpr); cx.fillStyle='#fff'; cx.fillText(nm,0,b.d*k*0.9+11*this.dpr); cx.rotate(e.rot*Math.PI/180); }
+    cx.rotate(-e.rot*Math.PI/180);
+    if(bad[e.uid]){ cx.strokeStyle='#e74c3c'; cx.lineWidth=3; cx.strokeRect(-f.w*k/2,-f.d*k/2,f.w*k,f.d*k); }
+    if(this.sel===e.uid){ cx.strokeStyle='#ffd34d'; cx.lineWidth=2.5; cx.setLineDash([5,4]); cx.strokeRect(-f.w*k/2-3,-f.d*k/2-3,f.w*k+6,f.d*k+6); cx.setLineDash([]);
+      const lab=e.person!==undefined?`${S.party[e.person].h}cm`:`${Math.round(f.w)}×${Math.round(f.d)}cm`; cx.font=`${11*this.dpr}px sans-serif`; cx.textAlign='center'; const tw=cx.measureText(lab).width+8; cx.fillStyle='#000b'; cx.fillRect(-tw/2,-f.d*k/2-20*this.dpr,tw,16*this.dpr); cx.fillStyle='#fff'; cx.fillText(lab,0,-f.d*k/2-8*this.dpr); }
+    cx.restore();
+  }
+  fallback(e,b){ // 그림이 없을 때: 세부형태와 실제 색으로 모양 그리기
+    const cx=this.cx,k=this.k, o=entObj(e)||{}, w=b.w*k, d=b.d*k, cols=o.colors||[], col=o.color||'#888', floor=cols[1]||'#0007', acc=cols[2]||'#0005';
+    const g=G[e.id], txt=((g&&g.sub)||'')+' '+((o.name)||''), lw=Math.max(1.5,2*this.dpr);
+    const poly=pts=>{ cx.beginPath(); pts.forEach(([x,y],i)=>i?cx.lineTo(x,y):cx.moveTo(x,y)); cx.closePath(); };
+    const ngon=(n,rot=0)=>poly([...Array(n)].map((_,i)=>{ const a=rot+i*2*Math.PI/n; return [Math.cos(a)*w/2,Math.sin(a)*d/2]; }));
+    cx.fillStyle=col; cx.strokeStyle=floor; cx.lineWidth=Math.max(2,3*this.dpr);
+    if(g&&g.cat==='tarp'){
+      if(/헥사|hexa/i.test(txt)) poly([[-w/2,0],[-w/4,-d/2],[w/4,-d/2],[w/2,0],[w/4,d/2],[-w/4,d/2]]);
+      else if(/옥타|octa/i.test(txt)) ngon(8,Math.PI/8);
+      else if(/원형|써클|circle/i.test(txt)) { cx.beginPath(); cx.ellipse(0,0,w/2,d/2,0,0,7); }
+      else { const c=Math.min(w,d)*0.06; cx.beginPath(); cx.moveTo(-w/2,-d/2); cx.quadraticCurveTo(0,-d/2+c,w/2,-d/2); cx.quadraticCurveTo(w/2-c,0,w/2,d/2); cx.quadraticCurveTo(0,d/2-c,-w/2,d/2); cx.quadraticCurveTo(-w/2+c,0,-w/2,-d/2); cx.closePath(); }
+      cx.fill(); cx.stroke(); cx.strokeStyle=acc; cx.lineWidth=lw; cx.beginPath(); cx.moveTo(0,-d/2); cx.lineTo(0,d/2); cx.stroke();
+    } else if(g&&g.cat==='tent'){
+      if(/벨|티피|tipi|bell|원폴/i.test(txt)){ ngon(/벨|bell/i.test(txt)?24:6,Math.PI/2); cx.fill(); cx.stroke(); cx.fillStyle=acc; cx.beginPath(); cx.arc(0,0,Math.max(3,Math.min(w,d)*0.03),0,7); cx.fill();
+        cx.strokeStyle=acc; cx.lineWidth=lw; for(let i=0;i<6;i++){ const a=i*Math.PI/3; cx.beginPath(); cx.moveTo(0,0); cx.lineTo(Math.cos(a)*w/2*0.95,Math.sin(a)*d/2*0.95); cx.stroke(); } }
+      else { this.rr(-w/2,-d/2,w,d,Math.min(w,d)*(/돔/.test(txt)?0.35:0.15)); cx.fill(); cx.stroke(); cx.strokeStyle=acc; cx.lineWidth=lw;
+        if(/돔/.test(txt)&&!/2룸|터널/.test(txt)){ cx.beginPath(); cx.moveTo(-w/2*0.85,-d/2*0.85); cx.lineTo(w/2*0.85,d/2*0.85); cx.moveTo(w/2*0.85,-d/2*0.85); cx.lineTo(-w/2*0.85,d/2*0.85); cx.stroke(); }
+        else if(/캐빈|cabin/i.test(txt)){ cx.beginPath(); cx.moveTo(-w/2*0.9,0); cx.lineTo(w/2*0.9,0); cx.stroke(); }
+        else { const n=/2룸|터널|쉘터/.test(txt)?4:3; for(let i=1;i<=n;i++){ const y=-d/2+d*i/(n+1); cx.beginPath(); cx.moveTo(-w/2*0.95,y); cx.quadraticCurveTo(0,y-d*0.04,w/2*0.95,y); cx.stroke(); } }
+        cx.fillStyle='#0004'; cx.beginPath(); cx.ellipse(0,d/2-2*this.dpr,Math.min(w*0.18,60*k),Math.max(3,6*this.dpr),0,Math.PI,0); cx.fill(); }
+    } else { this.rr(-w/2,-d/2,w,d,Math.min(w,d)*0.12); cx.fill(); cx.stroke(); }
+    if(Math.min(w,d)>40*this.dpr){ cx.fillStyle='#fff'; cx.strokeStyle='#0008'; cx.lineWidth=3; cx.font=`bold ${Math.max(9,11*this.dpr)}px sans-serif`; cx.textAlign='center'; const t=(o.name||'').slice(0,14); cx.strokeText(t,0,4); cx.fillText(t,0,4); cx.textAlign='left'; }
+  }
+  rr(x,y,w,h,r){ const cx=this.cx; cx.beginPath(); cx.moveTo(x+r,y); cx.arcTo(x+w,y,x+w,y+h,r); cx.arcTo(x+w,y+h,x,y+h,r); cx.arcTo(x,y+h,x,y,r); cx.arcTo(x,y,x+w,y,r); cx.closePath(); }
+  personSprite(e){
+    const L=lay(), m=S.party[e.person]; if(!m) return null; const T=m.t;
+    const pose=e.pose|| (this.night&&containerTent(L,e)?'sleep':'') || (L.items.some(x=>G[x.id]&&G[x.id].cat==='chair'&&ptIn(e.x,e.y,rectOf(x)))?'sit':'');
+    if(pose==='sleep') return sprite(`POSE-${T}-SLEEP`,'top')||sprite(`CHAR-${T}`,'top');
+    if(pose==='sit'||T==='B') return sprite(`POSE-${T}-SIT`,'top')||sprite(`CHAR-${T}`,'top');
+    if(pose==='grill') return sprite(`POSE-${T}-GRILL`,'top')||sprite(`POSE-${T}-WALK`,'a')||sprite(`CHAR-${T}`,'top');
+    const fr=(this.drag&&this.drag.e===e&&Math.floor(this.walkT/8)%2)?'b':'a';
+    return sprite(`POSE-${T}-WALK`,fr)||sprite(`CHAR-${T}`,'top');
+  }
+  lights(){ const L=lay(); return L.items.filter(e=>!e.veh&&e.person===undefined&&G[e.id]).map(e=>{ const g=G[e.id]; let r=0,c='255,200,120'; if(tagOf(g,'light')) r=g.light||200; if(g.cat==='fire'&&(this.mode!=='camp'||Fire.lit)){ r=340; c='255,140,60'; } return r?{e,r,c}:null; }).filter(Boolean); }
+  nightLayer(){ const off=document.createElement('canvas'); off.width=this.cv.width; off.height=this.cv.height; const o=off.getContext('2d'), k=this.k;
+    o.fillStyle='rgba(8,14,40,0.72)'; o.fillRect(0,0,off.width,off.height); o.globalCompositeOperation='destination-out';
+    this.lights().forEach(({e,r})=>{ const [x,y]=this.W2C(e.x,e.y); const gr=o.createRadialGradient(x,y,0,x,y,r*k); gr.addColorStop(0,'rgba(0,0,0,1)'); gr.addColorStop(1,'rgba(0,0,0,0)'); o.fillStyle=gr; o.beginPath(); o.arc(x,y,r*k,0,7); o.fill(); });
+    const cx=this.cx; cx.setTransform(1,0,0,1,0,0); cx.drawImage(off,0,0); cx.globalCompositeOperation='lighter';
+    this.lights().forEach(({e,r,c})=>{ const [x,y]=this.W2C(e.x,e.y); const rr=r*.55*k; const gr=cx.createRadialGradient(x,y,0,x,y,rr); gr.addColorStop(0,`rgba(${c},.35)`); gr.addColorStop(1,`rgba(${c},0)`); cx.fillStyle=gr; cx.beginPath(); cx.arc(x,y,rr,0,7); cx.fill(); });
+    cx.globalCompositeOperation='source-over'; }
+  flames(){ const L=lay(), cx=this.cx, k=this.k; const f=L.items.find(e=>G[e.id]&&G[e.id].cat==='fire'); if(!f) return; const [x,y]=this.W2C(f.x,f.y); const t=performance.now()/120;
+    cx.globalCompositeOperation='lighter'; for(let i=0;i<7;i++){ const a=i*0.9+t, r=(10+6*Math.sin(t*1.3+i))*k; const gx=x+Math.sin(a)*8*k, gy=y+Math.cos(a*1.2)*8*k; const gr=cx.createRadialGradient(gx,gy,0,gx,gy,r*2); gr.addColorStop(0,'rgba(255,230,150,.6)'); gr.addColorStop(.5,'rgba(255,120,30,.35)'); gr.addColorStop(1,'rgba(200,40,0,0)'); cx.fillStyle=gr; cx.beginPath(); cx.arc(gx,gy,r*2,0,7); cx.fill(); } cx.globalCompositeOperation='source-over'; }
+  c2w(ev){ const r=this.cv.getBoundingClientRect(); return [(ev.clientX-r.left)/this.css-MARGIN,(ev.clientY-r.top)/this.css-MARGIN]; }
+  hit(x,y){ const pri={person:0,small:1,item:2,veh:3,ground:4,tent:5,tarp:6};
+    const c=lay().items.filter(e=>{ const kd=kindOf(e); if(kd==='tarp'&&!this.tarp) return false; if(this.mode==='camp'&&kd!=='person') return false; return ptIn(x,y,rectOf(e,kd==='person'?12:0)); });
+    c.sort((a,b)=>(pri[kindOf(a)]??3)-(pri[kindOf(b)]??3)); return c[0]; }
+  down(ev){ const [x,y]=this.c2w(ev); const e=this.hit(x,y); this.sel=e?e.uid:null; if(e){ this.drag={e,dx:x-e.x,dy:y-e.y,moved:false}; this.cv.setPointerCapture(ev.pointerId); } this.onSelect&&this.onSelect(); this.draw(); }
+  move(ev){ if(!this.drag) return; const [x,y]=this.c2w(ev), d=this.drag, s=lay().site;
+    d.e.x=clamp(Math.round((x-d.dx)/5)*5,-MARGIN+20,s.w+MARGIN-20); d.e.y=clamp(Math.round((y-d.dy)/5)*5,-MARGIN+20,s.d+MARGIN-20); d.moved=true; if(d.e.person!==undefined) d.e.pose=''; this.walkT++; this.draw(); }
+  up(){ if(!this.drag) return; const m=this.drag.moved; this.drag=null; if(m){ save(); this.onChange&&this.onChange(); } this.draw(); }
 }
-function renderPalette(){
-  const t=S.trip, ids=Object.keys(t.bring).filter(id=>G[id] && layerOf(G[id])!=='none');
-  $('#palette').innerHTML = ids.map(id=>{ const left=t.bring[id]-placedCount(id); return `<div class="p" style="${left?'':'opacity:.4'}" onclick="placeNew('${id}')"><img src="${pathOf(id,'top')}" onerror="this.src='${shopSrc(id)}'"><div>${G[id].name}</div><div class="c">${left}개 남음</div></div>`; }).join('') || '<span class="muted">가져온 배치용 장비가 없어요.</span>';
+Board.all=[];
+window.Board=Board;
+const setB=new Board($('#setCanvas'),'edit');
+window.addEventListener('resize',()=>{ if(cur==='set') setB.resize();  });
+['tNight','tRoof','tTarp','tGrid','tLogo'].forEach(id=>$('#'+id).onchange=e=>{ const key={tNight:'night',tRoof:'roof',tTarp:'tarp',tGrid:'grid',tLogo:'logo'}[id]; setB[key]=e.target.checked; setB.draw(); });
+setB.onSelect=()=>renderSel(); setB.onChange=()=>renderSidePanels();
+
+/* ===================== 세팅 화면 ===================== */
+function renderSet(){
+  const L=lay(); syncPersons(L); renderLaySel($('#laySel'));
+  $('#sitePreset').value=L.site.preset||'custom'; $('#siteW').value=L.site.w; $('#siteD').value=L.site.d; $('#siteFloor').value=L.site.floor; $('#sitePlace').value=L.site.place; $('#sitePower').checked=!!L.site.power;
+  setB.resize(); renderSel(); renderSidePanels();
 }
-function placeNew(id){
-  const t=S.trip, s=SITE[t.site];
-  if(t.bring[id]-placedCount(id)<=0){ toast('더 놓을 장비가 없어요'); return; }
-  const e={uid:t.uid++, id, x:s.w/2, y:s.d/2, rot:0}; t.layout.push(e); view.sel=e.uid; save(); renderSite();
-}
-function selected(){ return S.trip && S.trip.layout.find(e=>e.uid===view.sel); }
+function selEnt(){ return lay().items.find(e=>e.uid===setB.sel); }
 function renderSel(){
-  const e=selected();
-  if(!e){ $('#selBar').innerHTML='<span class="muted">장비를 눌러 선택하세요</span>'; return; }
-  const name = e.person!==undefined ? PEOPLE[S.party[e.person].t].name : (e.veh?V[e.id].name:G[e.id].name);
-  const bad=collisions()[e.uid];
-  $('#selBar').innerHTML = `<b>${name}</b>${bad?` <span style="color:var(--bad);font-size:13px">⛔ ${bad.join(', ')}</span>`:''}
-    ${e.person===undefined?`<button class="btn sm" onclick="rot()">↻ 돌리기</button>`:''}
-    ${e.veh?`<button class="btn sm alt" onclick="toggleOpen()">${e.open?'문 닫기':'문 열기'}</button>`:''}
-    ${(!e.veh&&e.person===undefined)?`<button class="btn sm alt" onclick="removeSel()">빼기</button><button class="btn sm alt" onclick="showInfo('${e.id}')">정보</button>`:''}`;
+  const e=selEnt(), bar=$('#selBar');
+  if(!e){ bar.innerHTML='<span class="muted">장비를 눌러 선택하세요</span>'; return; }
+  const bad=collisions(lay())[e.uid];
+  if(e.person!==undefined){ const p=S.party[e.person]; bar.innerHTML=`<b>${esc(p.name)}</b> <span class="muted">${p.h}cm</span>`; return; }
+  const o=entObj(e)||{}; const g=G[e.id]; e.opt=e.opt||{};
+  let h=`${brandHTML(o.brand)} <b>${esc(o.name)}</b>${bad?` <span style="color:var(--bad);font-size:13px">⛔ ${bad.join(', ')}</span>`:''}
+    <button class="btn sm" onclick="selRot()">↻ 90°</button>`;
+  if(g){ const vs=variantsOf(e.id); if(vs.length>1) h+=`<label>색상 <select onchange="selColor(this.value)">${vs.map(i=>`<option value="${esc(i)}" ${i===e.id?'selected':''}>${esc(G[i].colorName||i)}</option>`).join('')}</select></label>`;
+    if(g.awning) h+=`<label><input type="checkbox" ${e.opt.awning?'checked':''} onchange="selOpt('awning',this.checked)"> 어닝 펼침(${g.awning}cm)</label>`;
+    if(['tent','tarp'].includes(g.cat)) h+=`<label>스트링 <input type="number" min="0" max="300" step="10" value="${stringOf(e)}" onchange="selOpt('string',+this.value)">cm</label>`;
+    if(g.cat==='tarp') h+=`<label>폴 높이 <input type="number" min="120" max="320" step="10" value="${e.opt.pole||RULES.tarpPole}" onchange="selOpt('pole',+this.value)">cm</label>`;
+    h+=`<button class="btn sm alt" onclick="selDup()">복제</button><button class="btn sm alt" onclick="showGear('${esc(e.id)}')">정보</button>`;
+  }
+  if(e.veh){ const v=V[e.id]; if(v&&v.openW) h+=`<button class="btn sm alt" onclick="selOpen()">${e.open?'닫기':({car:'문·트렁크 열기',roofbox:'뚜껑 열기',trailertent:'텐트 펼치기',cargo:'덮개 열기'}[v.kind]||'문·어닝 열기')}</button>`; h+=`<button class="btn sm alt" onclick="showVeh('${esc(e.id)}')">정보</button>`; }
+  h+=`<button class="btn sm alt" onclick="selDel()">빼기</button>`;
+  bar.innerHTML=h;
 }
-function rot(){ const e=selected(); if(!e) return; e.rot=(e.rot+90)%360; save(); renderSel(); drawSite(); renderChecks(); }
-function toggleOpen(){ const e=selected(); if(!e) return; e.open=!e.open; save(); renderSel(); drawSite(); renderChecks(); }
-function removeSel(){ const t=S.trip; t.layout=t.layout.filter(e=>e.uid!==view.sel); view.sel=null; save(); renderSite(); }
-function renderChecks(){
-  const ev=evaluate(); const icon={ok:'✅',warn:'⚠️',bad:'⛔',info:'ℹ️'};
-  const order={bad:0,warn:1,info:2,ok:3};
-  $('#checks').innerHTML = ev.out.sort((a,b)=>order[a[0]]-order[b[0]]).map(([l,m])=>`<li><span class="i">${icon[l]}</span><span>${m}</span></li>`).join('') + `<li><span class="i">⭐</span><b>예상 점수 ${ev.score}점</b></li>`;
-  $('#btnNightStay').disabled = ev.blocks>0;
+const afterEdit=()=>{ save(); setB.draw(); renderSel(); renderSidePanels(); };
+window.selRot=()=>{ const e=selEnt(); if(!e) return; e.rot=(e.rot+90)%360; afterEdit(); };
+window.selColor=id=>{ const e=selEnt(); if(!e) return; e.id=id; afterEdit(); };
+window.selOpt=(k,v)=>{ const e=selEnt(); if(!e) return; e.opt=e.opt||{}; e.opt[k]=v; afterEdit(); };
+window.selOpen=()=>{ const e=selEnt(); if(!e) return; const v=V[e.id]||{}; // 차체 자리는 그대로 두고 열린 크기로 바꾸기
+  const t=e.rot*Math.PI/180, dx=v.openDx||0, dy=v.openDy||0, wx=dx*Math.cos(t)-dy*Math.sin(t), wy=dx*Math.sin(t)+dy*Math.cos(t);
+  if(e.open){ e.open=false; e.x-=wx; e.y-=wy; } else { e.open=true; e.x+=wx; e.y+=wy; }
+  e.x=Math.round(e.x); e.y=Math.round(e.y); afterEdit(); };
+window.selDup=()=>{ const e=selEnt(); if(!e) return; const L=lay(); const n=JSON.parse(JSON.stringify(e)); n.uid=L.uid++; n.x+=40; n.y+=40; L.items.push(n); setB.sel=n.uid; afterEdit(); };
+window.selDel=()=>{ const L=lay(); L.items=L.items.filter(e=>e.uid!==setB.sel); setB.sel=null; afterEdit(); };
+function freeSpot(L,e){ // 사이트 안에서 다른 장비와 안 겹치는 자리(위→아래, 왼→오른)
+  const k=kindOf(e), f=fp(e), s=L.site;
+  if(k==='tarp') return {x:s.w/2,y:s.d/2};
+  if(k==='ground'){ const t=L.items.find(x=>kindOf(x)==='tent'); if(t) return {x:t.x,y:t.y}; }
+  const solid=['tent','item','small','veh'], others=L.items.filter(x=>x!==e&&x.person===undefined&&solid.includes(kindOf(x))).map(x=>rectOf(x,10));
+  const hit=(x,y)=>others.some(r=>x-f.w/2<r.x1&&x+f.w/2>r.x0&&y-f.d/2<r.y1&&y+f.d/2>r.y0);
+  for(let y=f.d/2+10;y<=s.d-f.d/2-10;y+=20) for(let x=f.w/2+10;x<=s.w-f.w/2-10;x+=20) if(!hit(x,y)) return {x:Math.round(x),y:Math.round(y)};
+  return {x:s.w/2,y:s.d/2};
 }
-$('#btnNight').onclick=()=>{ view.night=!view.night; renderSite(); };
-$('#btnRoof').onclick=()=>{ view.roof=!view.roof; renderSite(); };
-$('#btnTarp').onclick=()=>{ view.tarp=!view.tarp; renderSite(); };
+function placeGear(id){ const L=lay(); syncPersons(L); const e={uid:L.uid++, id, x:0, y:0, rot:0, opt:{}}; Object.assign(e,freeSpot(L,e)); L.items.push(e); setB.sel=e.uid; save(); }
+window.addGear=id=>{ const g=G[id]; if(!g) return; placeGear(id); setB.draw(); renderSel(); renderSidePanels(); toast(`${brandOf(g.brand).name} ${g.name} 놓음`); };
+window.addVeh=id=>{ const v=V[id]; if(!v) return; placeVeh(id); closeModal(); setB.draw(); renderSel(); renderSidePanels(); toast(`${v.name} 놓음`); };
+window.layClear=()=>ask('이 세팅에 놓은 장비·차량을 모두 치울까요? (가족은 남아요)',()=>{ const L=lay(); L.items=L.items.filter(e=>e.person!==undefined); setB.sel=null; save(); renderSet(); });
+window.placeGear=placeGear;
+function placeVeh(id){ const L=lay(); const v=V[id]; const e={uid:L.uid++, id, veh:true, x:L.site.w-v.W/2-20, y:L.site.d-v.L/2-20, rot:0, open:false}; L.items.push(e); setB.sel=e.uid; if(v.kind==='car'||v.kind==='campervan'||v.kind==='motorhome') L.car=id; else if(VEHICLE_KINDS[v.kind]&&VEHICLE_KINDS[v.kind].towed) L.trl=id; else if(v.kind==='roofbox') L.roof=id; save(); }
+window.placeVeh=(id)=>addVeh(id);
 
-const cv=$('#siteCanvas'), cx=cv.getContext('2d');
-function resizeSite(){
-  if(!S.trip) return;
-  const s=SITE[S.trip.site], W=Math.min(cv.parentElement.clientWidth, document.documentElement.clientWidth-24), totW=s.w+MARGIN*2, totD=s.d+MARGIN*2;
-  const maxH = Math.max(360, window.innerHeight*0.68);
-  let scale=Math.min(W/totW, maxH/totD);
-  const dpr=window.devicePixelRatio||1;
-  cv.style.width=(totW*scale)+'px'; cv.style.height=(totD*scale)+'px';
-  cv.width=Math.round(totW*scale*dpr); cv.height=Math.round(totD*scale*dpr);
-  view.scale=scale*dpr; view.css=scale; view.dpr=dpr;
-  drawSite();
+let pkCat='tent', pkBrand='';
+window.openPicker=()=>{ renderPicker(); };
+function renderPicker(){
+  const cats=Object.keys(CATEGORIES).filter(k=>CATEGORIES[k].layer!=='none');
+  const q=($('#pkQ')&&$('#pkQ').value)||'';
+  const list=Object.entries(GROUPS).map(([k,ids])=>G[ids[0]]).filter(g=>layerOf(g)!=='none'&&(!pkCat||g.cat===pkCat)&&(!pkBrand||g.brand===pkBrand)&&(!q||`${brandOf(g.brand).name} ${g.name}`.toLowerCase().includes(q.toLowerCase())));
+  list.sort((a,b)=>(variantsOf(b.id).some(i=>S.owned[i])-variantsOf(a.id).some(i=>S.owned[i]))||(variantsOf(b.id).some(i=>S.wish[i])-variantsOf(a.id).some(i=>S.wish[i])));
+  const brands=[...new Set(Object.values(G).map(g=>g.brand))];
+  openModal(`<h3>장비 놓기</h3><div class="row" style="margin-bottom:8px"><input type="search" id="pkQ" placeholder="검색" value="${esc(q)}" style="flex:1"><select id="pkB"><option value="">전체 브랜드</option>${brands.map(b=>`<option value="${esc(b)}" ${b===pkBrand?'selected':''}>${esc(brandOf(b).name)}</option>`).join('')}</select></div>
+    <div class="chips">${cats.map(k=>`<button class="${k===pkCat?'on':''}" onclick="pkCat='${k}';renderPicker()">${catName(k)}</button>`).join('')}</div>
+    <div class="list">${list.map(g=>{ const vs=variantsOf(g.id); const own=vs.find(i=>S.owned[i]); return `<div class="r" onclick="closeModal();placeGear('${esc(own||g.id)}');renderSet()"><img src="${pathOf(g.id,'top')}" onerror="this.src='${pathOf(g.id,'shop')}'"><div class="f">${brandHTML(g.brand)} <b>${esc(g.name)}</b><div class="muted">${g.w}×${g.d}cm ${won(g.price)}</div></div>${own?'<span class="ok">보유</span>':''}${vs.some(i=>S.wish[i])?'<span class="est">관심</span>':''}</div>`; }).join('')||'<p class="muted">없음</p>'}</div>`, true);
+  $('#pkQ').oninput=()=>{ const p=$('#pkQ').selectionStart; renderPicker(); const i=$('#pkQ'); i.focus(); i.setSelectionRange(p,p); };
+  $('#pkB').onchange=e=>{ pkBrand=e.target.value; renderPicker(); };
 }
-window.addEventListener('resize',()=>{ if(cur==='site') resizeSite(); if(cur==='fire') resizeFire(); });
-function pattern(id){ const i=sprite(id,'tile'); return i? cx.createPattern(i,'repeat'):null; }
-function drawTile(id,x,y,w,h,fallback,tileCm=120){
-  const i=sprite(id,'tile');
-  if(i){ cx.save(); cx.beginPath(); cx.rect(x,y,w,h); cx.clip(); const step=tileCm*view.scale; for(let yy=y;yy<y+h;yy+=step) for(let xx=x;xx<x+w;xx+=step) cx.drawImage(i,xx,yy,step+1,step+1); cx.restore(); }
-  else { cx.fillStyle=fallback; cx.fillRect(x,y,w,h); }
-}
-function W2C(x,y){ return [(x+MARGIN)*view.scale,(y+MARGIN)*view.scale]; }
-function drawSite(){
-  const t=S.trip; if(!t) return;
-  const s=SITE[t.site], pl=P[t.place], k=view.scale;
-  cx.setTransform(1,0,0,1,0,0); cx.clearRect(0,0,cv.width,cv.height);
-  drawTile(pl.edge,0,0,cv.width,cv.height,'#7a8f6a',150);
-  // 사이트 바닥
-  const [sx,sy]=W2C(0,0);
-  cx.fillStyle='#0003'; cx.fillRect(sx+6,sy+6,s.w*k,s.d*k);
-  drawTile(s.floor==='deck'?'TILE-01':'TILE-02',sx,sy,s.w*k,s.d*k,s.floor==='deck'?'#a77b50':'#9a9a9a',s.floor==='deck'?100:80);
-  cx.strokeStyle=s.floor==='deck'?'#5a3d22':'#555'; cx.lineWidth=3; cx.strokeRect(sx,sy,s.w*k,s.d*k);
-  // 1m 눈금
-  cx.fillStyle='#fffc'; cx.font=`${Math.max(10,11*view.dpr)}px sans-serif`;
-  cx.fillText(`${s.w/100}m`, sx+s.w*k/2-10, sy-6); cx.save(); cx.translate(sx-8,sy+s.d*k/2); cx.rotate(-Math.PI/2); cx.fillText(`${s.d/100}m`,-10,0); cx.restore();
-  const bad=collisions();
-  const L=t.layout;
-  const order={ground:1,tent:view.roof?6:2,item:3,small:4,veh:2.5,person:7,tarp:8};
-  const sorted=[...L].sort((a,b)=>(order[kindOf(a)]||3)-(order[kindOf(b)]||3));
-  sorted.forEach(e=>drawEntity(e,bad));
-  if(view.night) drawNight();
-}
-function drawEntity(e,bad){
-  const k=view.scale, kd=kindOf(e), f=fp(e);
-  if(kd==='tarp' && !view.tarp) return;
-  const [cxp,cyp]=W2C(e.x,e.y);
-  cx.save(); cx.translate(cxp,cyp);
-  // 스트링 여유폭
-  if(kd==='tent'){ const m=RULES.stringMargin*k; cx.setLineDash([6,5]); cx.strokeStyle='#fff9'; cx.lineWidth=1.5; cx.strokeRect(-f.w*k/2-m,-f.d*k/2-m,f.w*k+2*m,f.d*k+2*m); cx.setLineDash([]); }
-  // 그림자
-  if(kd!=='ground' && kd!=='person'){ cx.fillStyle='#0002'; cx.fillRect(-f.w*k/2+4,-f.d*k/2+4,f.w*k,f.d*k); }
-  cx.rotate(e.rot*Math.PI/180);
-  // 회전 전 기준 크기
-  let w0,d0;
-  if(e.person!==undefined){ w0=f.w; d0=f.d; }
-  else if(e.veh){ const v=V[e.id]; w0=(e.open&&v.openW)?v.openW:v.W; d0=(e.open&&v.openL)?v.openL:v.L; }
-  else { const g=G[e.id]; w0=g.w; d0=g.d; }
-  let im=null;
-  if(e.person!==undefined){ im=personSprite(e); }
-  else if(e.veh){ im=sprite(e.id, e.open?'open':'top') || sprite(e.id,'top'); }
-  else { im=sprite(e.id,'top') || sprite(e.id,'shop'); }
-  let alpha=1; if(kd==='tarp') alpha=.62; if(kd==='tent' && !view.roof && S.trip.layout.some(x=>x!==e && containerTent(x)===e)) alpha=.55;
-  cx.globalAlpha=alpha;
-  if(e.person!==undefined && im){ const h=d0*k*1.6, w=h*im.width/im.height; cx.drawImage(im,-w/2,-h/2,w,h); }
-  else if(im){ // 장비 그림 비율이 실측 비율과 반대면 90° 돌려 맞춤 (차량은 제외)
-    const imgPortrait = im.height>=im.width, fpPortrait = d0>=w0;
-    if(!e.veh && imgPortrait!==fpPortrait && Math.abs(im.width-im.height)/Math.max(im.width,im.height)>0.15){ cx.save(); cx.rotate(Math.PI/2); cx.drawImage(im,-d0*k/2,-w0*k/2,d0*k,w0*k); cx.restore(); }
-    else cx.drawImage(im,-w0*k/2,-d0*k/2,w0*k,d0*k);
-  } else { const g=G[e.id]||V[e.id]||{}; cx.fillStyle=g.color||'#888'; roundRect(-w0*k/2,-d0*k/2,w0*k,d0*k,6); cx.fill(); cx.fillStyle='#fff'; cx.font=`${11*view.dpr}px sans-serif`; cx.textAlign='center'; cx.fillText(g.name||'',0,4); }
-  cx.globalAlpha=1;
-  cx.rotate(-e.rot*Math.PI/180);
-  if(bad[e.uid]){ cx.strokeStyle='#e74c3c'; cx.lineWidth=3; cx.strokeRect(-f.w*k/2,-f.d*k/2,f.w*k,f.d*k); }
-  if(view.sel===e.uid){ cx.strokeStyle='#ffd34d'; cx.lineWidth=2.5; cx.setLineDash([5,4]); cx.strokeRect(-f.w*k/2-3,-f.d*k/2-3,f.w*k+6,f.d*k+6); cx.setLineDash([]);
-    cx.fillStyle='#000a'; cx.font=`${11*view.dpr}px sans-serif`; cx.textAlign='center'; const lab=e.person!==undefined?`${S.party[e.person].h}cm`:`${Math.round(f.w)}×${Math.round(f.d)}cm`; const tw=cx.measureText(lab).width+8; cx.fillRect(-tw/2,-f.d*k/2-20*view.dpr,tw,16*view.dpr); cx.fillStyle='#fff'; cx.fillText(lab,0,-f.d*k/2-8*view.dpr); }
-  cx.restore();
-}
-function roundRect(x,y,w,h,r){ cx.beginPath(); cx.moveTo(x+r,y); cx.arcTo(x+w,y,x+w,y+h,r); cx.arcTo(x+w,y+h,x,y+h,r); cx.arcTo(x,y+h,x,y,r); cx.arcTo(x,y,x+w,y,r); cx.closePath(); }
-function personSprite(e){
-  const m=S.party[e.person]; if(!m) return null; const T=m.t;
-  const r=rectOf(e);
-  const onChair=S.trip.layout.find(x=>!x.veh&&x.person===undefined&&G[x.id]&&G[x.id].cat==='chair'&&ptIn(e.x,e.y,rectOf(x)));
-  const inTent=containerTent(e);
-  if(view.night && inTent) return sprite(`POSE-${T}-SLEEP`,'top') || sprite(`CHAR-${T}`,'top');
-  if(onChair) return sprite(`POSE-${T}-SIT`,'top') || sprite(`CHAR-${T}`,'top');
-  if(T==='B') return sprite('POSE-B-SIT','top') || sprite('CHAR-B','top');
-  const frame = (view.drag && view.drag.e===e && Math.floor(view.walkT/8)%2) ? 'b':'a';
-  return sprite(`POSE-${T}-WALK`,frame) || sprite(`CHAR-${T}`,'top');
-}
-function drawNight(){
-  const off=document.createElement('canvas'); off.width=cv.width; off.height=cv.height; const o=off.getContext('2d');
-  o.fillStyle='rgba(8,14,40,0.72)'; o.fillRect(0,0,off.width,off.height);
-  o.globalCompositeOperation='destination-out';
-  const k=view.scale;
-  S.trip.layout.forEach(e=>{ if(e.veh||e.person!==undefined) return; const g=G[e.id]; if(!g) return;
-    let rad=0; if(tagOf(g,'light')) rad=(g.light||200); if(g.cat==='fire') rad=320; if(!rad) return;
-    const [x,y]=W2C(e.x,e.y); const gr=o.createRadialGradient(x,y,0,x,y,rad*k); gr.addColorStop(0,'rgba(0,0,0,1)'); gr.addColorStop(1,'rgba(0,0,0,0)'); o.fillStyle=gr; o.beginPath(); o.arc(x,y,rad*k,0,7); o.fill(); });
-  cx.setTransform(1,0,0,1,0,0); cx.drawImage(off,0,0);
-  // 따뜻한 빛
-  cx.globalCompositeOperation='lighter';
-  S.trip.layout.forEach(e=>{ if(e.veh||e.person!==undefined) return; const g=G[e.id]; if(!g) return; let rad=0,col='255,200,120'; if(tagOf(g,'light')) rad=(g.light||200)*.6; if(g.cat==='fire'){rad=180;col='255,140,60';} if(!rad) return;
-    const [x,y]=W2C(e.x,e.y); const gr=cx.createRadialGradient(x,y,0,x,y,rad*k); gr.addColorStop(0,`rgba(${col},.35)`); gr.addColorStop(1,`rgba(${col},0)`); cx.fillStyle=gr; cx.beginPath(); cx.arc(x,y,rad*k,0,7); cx.fill(); });
-  cx.globalCompositeOperation='source-over';
-}
-function c2w(ev){ const r=cv.getBoundingClientRect(); const x=(ev.clientX-r.left)/view.css-MARGIN, y=(ev.clientY-r.top)/view.css-MARGIN; return [x,y]; }
-function hit(x,y){
-  const L=S.trip.layout; const pri={person:0,small:1,item:2,veh:3,ground:4,tent:5,tarp:6};
-  const cand=L.filter(e=>{ if(kindOf(e)==='tarp'&&!view.tarp) return false; return ptIn(x,y,rectOf(e,kindOf(e)==='person'?10:0)); });
-  cand.sort((a,b)=>(pri[kindOf(a)]??3)-(pri[kindOf(b)]??3));
-  return cand[0];
-}
-cv.addEventListener('pointerdown',ev=>{ if(!S.trip) return; const [x,y]=c2w(ev); const e=hit(x,y);
-  view.sel = e?e.uid:null; if(e){ view.drag={e,dx:x-e.x,dy:y-e.y}; cv.setPointerCapture(ev.pointerId); } renderSel(); drawSite(); });
-cv.addEventListener('pointermove',ev=>{ if(!view.drag) return; const [x,y]=c2w(ev); const d=view.drag; const s=SITE[S.trip.site];
-  d.e.x=clamp(Math.round((x-d.dx)/5)*5,-MARGIN+20,s.w+MARGIN-20); d.e.y=clamp(Math.round((y-d.dy)/5)*5,-MARGIN+20,s.d+MARGIN-20); view.walkT++; drawSite(); });
-const endDrag=()=>{ if(!view.drag) return; view.drag=null; save(); renderSel(); renderChecks(); drawSite(); };
-cv.addEventListener('pointerup',endDrag); cv.addEventListener('pointercancel',endDrag);
-
-$('#btnNightStay').onclick=()=>{
-  const ev=evaluate(); if(ev.blocks) return;
-  view.night=true; drawSite();
-  const t=S.trip, s=SITE[t.site];
-  const base=Math.round(t.fee*0.6);
-  const reward = base + ev.score*600 + Math.min(t.fireMoney||0, 20000);
-  S.money += reward; S.stats.trips++; S.stats.best=Math.max(S.stats.best,ev.score); S.stats.earned+=reward;
-  const ok=ev.out.filter(x=>x[0]==='ok').length, warn=ev.out.filter(x=>x[0]==='warn').length;
-  const msg = `<h2>🌙 하룻밤을 보냈어요</h2><p>${P[t.place].name} · ${s.name}</p>
-   <table class="spec"><tr><td>점수</td><td><b>${ev.score}점</b> (좋음 ${ok} · 주의 ${warn})</td></tr>
-   <tr><td>기본 보상</td><td>${won(base)}</td></tr><tr><td>점수 보상</td><td>${won(ev.score*600)}</td></tr>
-   <tr><td>불멍 보상</td><td>${won(Math.min(t.fireMoney||0,20000))}</td></tr><tr><td><b>받은 게임머니</b></td><td><b>${won(reward)}</b></td></tr></table>
-   <p class="muted">아침이 밝았어요. 장비를 챙겨 집으로 돌아갑니다.</p>`;
-  S.trip=null; F.slotsInit=false; save();
-  setTimeout(()=>{ view.night=false; openModal(msg); go('home'); },900);
+window.renderPicker=renderPicker;
+Object.defineProperty(window,'pkCat',{get:()=>pkCat,set:v=>{pkCat=v;}});
+window.openVehPicker=()=>{
+  const list=Object.values(V).filter(v=>(VEHICLE_KINDS[v.kind]||{}).place);
+  openModal(`<h3>차량 놓기</h3><p class="muted">놓은 승용·캠핑카는 짐 적재 계산에, 트레일러는 견인 계산에 쓰여요. 사이트 밖(주차장)에 둬도 돼요.</p><div class="list">${list.map(v=>`<div class="r" onclick="placeVeh('${esc(v.id)}')"><img src="${pathOf(v.id,'side')}" onerror="this.src='${pathOf(v.id,'top')}'"><div class="f">${brandHTML(v.brand)} <b>${esc(v.name)}</b><div class="muted">${(VEHICLE_KINDS[v.kind]||{}).name} · ${v.L}×${v.W}cm</div></div></div>`).join('')}</div>`,true);
 };
+window.editParty=()=>{
+  openModal(`<h3>가족 (실제 키)</h3><div id="pty">${S.party.map((p,i)=>`<div class="row" style="margin-bottom:6px"><input type="text" value="${esc(p.name)}" style="width:90px" onchange="S_party(${i},'name',this.value)"><select onchange="S_party(${i},'t',this.value)">${Object.keys(PEOPLE).map(k=>`<option value="${k}" ${p.t===k?'selected':''}>${PEOPLE[k].label}</option>`).join('')}</select><input type="number" min="45" max="220" value="${p.h}" onchange="S_party(${i},'h',+this.value)">cm ${S.party.length>1?`<button class="btn sm alt" onclick="S_partyDel(${i})">빼기</button>`:''}</div>`).join('')}</div>
+   <button class="btn sm" onclick="S_partyAdd()">＋ 가족 추가</button>`);
+};
+window.S_party=(i,k,v)=>{ S.party[i][k]=k==='h'?clamp(v||100,45,220):v; if(k==='t') S.party[i].h=PEOPLE[v].h; save(); editParty(); if(cur==='set') renderSet(); };
+window.S_partyAdd=()=>{ if(S.party.length>=10) return; S.party.push({t:'K',h:135,name:'아이'+S.party.length}); save(); editParty(); if(cur==='set') renderSet(); };
+window.S_partyDel=i=>{ S.party.splice(i,1); S.layouts.forEach(L=>{ L.items=L.items.filter(e=>e.person!==i).map(e=>{ if(e.person>i) e.person--; return e; }); }); save(); editParty(); if(cur==='set') renderSet(); };
 
-/* ===================== 불멍·요리 ===================== */
-const fc=$('#fireCanvas'), fx=fc.getContext('2d');
-let F = {level:0, slots:[], parts:[], last:0, sound:false, audio:null, acc:0};
-function tripFire(){ if(!S.trip) return null; const e=S.trip.layout.find(e=>!e.veh&&e.person===undefined&&G[e.id]&&G[e.id].cat==='fire'); return e?G[e.id]:null; }
-function tripGrill(){ if(!S.trip) return null; const f=tripFire(); if(f&&tagOf(f,'grill')) return f; const b=S.trip.layout.find(e=>G[e.id]&&G[e.id].cat==='burner'&&tagOf(G[e.id],'grill')); return b?G[b.id]:null; }
-function renderFire(){
-  const t=S.trip, fire=tripFire();
-  const none = !t ? '캠핑 중일 때 불멍을 할 수 있어요.' : (!fire ? '캠핑장에 화로대를 먼저 배치하세요.' : '');
-  $('#fireNone').style.display=none?'block':'none'; $('#fireMain').style.display=none?'none':'block';
-  $('#fireNone').innerHTML = none + (t?` <button class="btn sm" onclick="go('site')">캠핑장으로</button>`:` <button class="btn sm" onclick="go('prep')">출발 준비</button>`);
-  if(none) return;
-  if(!F.slotsInit){ F.slots=[null,null,null,null]; F.slotsInit=true; }
-  renderFoodBtns(); resizeFire(); loopFire();
+function capacity(L){ const v=V[L.car]; if(!v) return {L:0,free:0,txt:'차량 없음'}; const free=Math.max(0,(v.seats||0)-S.party.length); let c=(v.cargo||0)+free*(v.foldL||0); const parts=[`${esc(v.name)} ${v.cargo||0}L`]; if(free&&v.foldL) parts.push(`빈 좌석 ${free}개 접기 +${free*v.foldL}L`); if(L.trl&&V[L.trl]){ c+=V[L.trl].cargo||0; parts.push(`${esc(V[L.trl].name)} +${V[L.trl].cargo||0}L`); } if(L.roof&&V[L.roof]){ c+=V[L.roof].cargo||0; parts.push(`루프박스 +${V[L.roof].cargo}L`); } return {L:c,free,txt:parts.join(' · ')}; }
+function renderSidePanels(){
+  const L=lay(), ev=evaluate(L), icon={ok:'✅',warn:'⚠️',bad:'⛔',info:'ℹ️'}, ord={bad:0,warn:1,info:2,ok:3};
+  $('#checks').innerHTML=ev.out.sort((a,b)=>ord[a[0]]-ord[b[0]]).map(([l,m])=>`<li><span class="i">${icon[l]}</span><span>${m}</span></li>`).join('');
+  const items=L.items.filter(e=>!e.veh&&e.person===undefined&&G[e.id]);
+  let sum=0,buy=0,kg=0,vol=0, unk=0; items.forEach(e=>{ const g=G[e.id]; sum+=g.price||0; if(!S.owned[e.id]) buy+=g.price||0; if(!g.priceDate) unk++; kg+=g.kg||0; vol+=packL(g); });
+  const cap=capacity(L), total=vol+(+L.extraL||0), over=cap.L&&total>cap.L;
+  const cars=Object.values(V).filter(v=>['car','campervan','motorhome'].includes(v.kind)), trls=Object.values(V).filter(v=>(VEHICLE_KINDS[v.kind]||{}).towed), roofs=Object.values(V).filter(v=>v.kind==='roofbox');
+  const towMsg=(()=>{ if(!L.trl||!V[L.trl]||!V[L.car]) return ''; const c=V[L.car], t=V[L.trl]; const m=[]; if(!c.tow) m.push('⛔ 이 차는 견인 불가'); else if(t.gvw&&c.towKg&&t.gvw>c.towKg) m.push(`⛔ 견인 한도 ${c.towKg}kg 초과`); if(t.gvw) m.push(t.gvw<=750?'보통면허로 견인 가능(확인 필요)':t.gvw<=3500?'소형견인차 면허 필요(확인 필요)':'대형견인차 면허 필요(확인 필요)'); return `<div class="muted">${m.join(' · ')}</div>`; })();
+  $('#totals').innerHTML=`<table class="spec"><tr><td>장비 정가 합계</td><td><b>${won(sum)}</b>${unk?` <span class="est">미확인 ${unk}개 포함</span>`:''}</td></tr><tr><td>새로 살 금액</td><td><b style="color:var(--acc2)">${won(buy)}</b> <span class="muted">(내 장비 제외)</span></td></tr><tr><td>무게</td><td>${kg.toFixed(1)}kg</td></tr></table>
+    <h3 style="margin-top:10px">짐 싣기</h3>
+    <div class="row"><select onchange="setLay('car',this.value)">${cars.map(v=>`<option value="${esc(v.id)}" ${L.car===v.id?'selected':''}>${esc(brandOf(v.brand).name)} ${esc(v.name)}</option>`).join('')}</select>
+    <select onchange="setLay('trl',this.value)"><option value="">트레일러 없음</option>${trls.map(v=>`<option value="${esc(v.id)}" ${L.trl===v.id?'selected':''}>${esc(v.name)}</option>`).join('')}</select>
+    <select onchange="setLay('roof',this.value)"><option value="">루프박스 없음</option>${roofs.map(v=>`<option value="${esc(v.id)}" ${L.roof===v.id?'selected':''}>${esc(v.name)}</option>`).join('')}</select></div>
+    <div class="row" style="margin-top:6px"><span class="muted">옷·먹거리 등 기타 짐</span><input type="number" min="0" max="2000" step="10" value="${L.extraL||0}" onchange="setLay('extraL',+this.value)">L</div>
+    <div style="margin-top:8px"><b>${total.toFixed(0)}L / ${cap.L.toFixed(0)}L</b> <span class="muted">${cap.txt}</span></div>
+    <div class="gauge ${over?'over':''}" style="margin-top:4px"><div style="width:${cap.L?Math.min(100,total/cap.L*100):0}%"></div></div>
+    ${over?'<div style="color:var(--bad);font-size:13px;margin-top:4px">짐이 적재량을 넘어요</div>':''}${towMsg}
+    <p class="muted">수납 크기가 없는 장비는 무게×6L로 추정해요. 실제 테트리스는 더 빡빡할 수 있어요.</p>`;
+  $('#placedList').innerHTML=items.map(e=>{ const g=G[e.id]; return `<div class="r" onclick="setB.sel=${e.uid};setB.draw();renderSel()"><img src="${pathOf(e.id,'top')}" onerror="this.style.visibility='hidden'"><div class="f">${brandHTML(g.brand)} ${esc(g.name)}${g.colorName?` <span class="muted">${esc(g.colorName)}</span>`:''}<div class="muted">${won(g.price)}</div></div>${S.owned[e.id]?'<span class="ok">보유</span>':S.wish[e.id]?'<span class="est">관심</span>':''}</div>`; }).join('')||'<p class="muted">아직 없어요. ＋ 장비 놓기를 누르세요.</p>';
 }
-function renderFoodBtns(){
-  const grill=tripGrill();
-  const foods=Object.keys(COOK_STAGES).filter(id=>S.cons[id]>0);
-  $('#foodBtns').innerHTML = foods.map(id=>{ const g=G[id]; const needGrill=!g.cook.stick; const dis=needGrill&&!grill; return `<button class="btn sm ${dis?'alt':''}" ${dis?'disabled':''} onclick="putFood('${id}')">${g.name.split(' ')[0]} 올리기 (${S.cons[id]})</button>`; }).join('') || '<span class="muted">먹거리가 없어요. 상점 ‘먹거리·장작’에서 사세요.</span>';
-  $('#fireInfo').innerHTML = `${tripFire().name}${grill?` · 굽기 도구: ${grill.name}`:' · 그릴이 없어 마시멜로만 구울 수 있어요'} · 장작 ${S.cons['WOOD-02']||0}개 · 불멍 보상 누적 ${won(S.trip.fireMoney||0)}(최대 ₩20,000)`;
-  $('#btnWood').disabled = !(S.cons['WOOD-02']>0);
-  renderSlots();
-}
-function putFood(id){
-  const i=F.slots.findIndex(x=>!x); if(i<0){ toast('그릴이 꽉 찼어요'); return; }
-  S.cons[id]--; if(!S.cons[id]) delete S.cons[id];
-  F.slots[i]={id, d:0}; save(); renderFoodBtns();
-}
-function takeFood(i){
-  const s=F.slots[i]; if(!s) return; const g=G[s.id];
-  let msg;
-  if(s.d<70){ msg='덜 익었어요… 다시 올려둘게요'; toast(msg); return; }
-  if(s.d<=110){ const r=g.cook.reward; S.trip.food=(S.trip.food||0)+r; S.money+=r; msg=`맛있게 익었어요! +${won(r)}`; }
-  else msg='새까맣게 탔어요 😢';
-  F.slots[i]=null; save(); toast(msg); renderFoodBtns();
-}
-function renderSlots(){
-  $('#slots').innerHTML = F.slots.map((s,i)=>{
-    if(!s) return `<div class="slot"><div class="muted" style="margin-top:36px">빈 칸</div></div>`;
-    const st=COOK_STAGES[s.id]; const stage = s.d<70?0:(s.d<=110?1:2); const col=stage===0?'#e67e22':(stage===1?'#27ae60':'#2c3e50');
-    return `<div class="slot" onclick="takeFood(${i})"><img src="${pathOf(st[stage],'top')}"><div style="font-size:12px">${['굽는 중','다 익음! 꺼내세요','탔어요'][stage]}</div><div class="bar"><div style="width:${Math.min(100,s.d/1.3)}%;background:${col}"></div></div></div>`;
-  }).join('');
-}
-$('#btnWood').onclick=()=>{ if(!(S.cons['WOOD-02']>0)) return; S.cons['WOOD-02']--; if(!S.cons['WOOD-02']) delete S.cons['WOOD-02']; F.level=Math.min(100,F.level+34); save(); renderFoodBtns(); };
-$('#btnSound').onclick=()=>{ F.sound=!F.sound; $('#btnSound').textContent=F.sound?'🔊 소리 끄기':'🔈 소리 켜기'; if(F.sound) startAudio(); else stopAudio(); };
-function startAudio(){ try{ const ac=new (window.AudioContext||window.webkitAudioContext)(); const len=ac.sampleRate*2, buf=ac.createBuffer(1,len,ac.sampleRate), d=buf.getChannelData(0);
-  let last=0; for(let i=0;i<len;i++){ const w=Math.random()*2-1; last=(last+0.02*w)/1.02; d[i]=last*3.5 + (Math.random()<0.0006?(Math.random()*2-1)*0.9:0); }
-  const src=ac.createBufferSource(); src.buffer=buf; src.loop=true; const gn=ac.createGain(); gn.gain.value=0; src.connect(gn).connect(ac.destination); src.start(); F.audio={ac,gn}; }catch(e){ toast('이 기기에서는 소리를 낼 수 없어요'); } }
-function stopAudio(){ if(F.audio){ try{F.audio.ac.close();}catch(e){} F.audio=null; } }
-function resizeFire(){ const W=fc.parentElement.clientWidth; const H=Math.round(Math.min(W*0.56, window.innerHeight*0.5)); const dpr=window.devicePixelRatio||1; fc.style.height=H+'px'; fc.width=W*dpr; fc.height=H*dpr; }
-let fireRAF=null;
-function loopFire(){ if(fireRAF) return; F.last=performance.now(); const step=(now)=>{ const dt=Math.min(0.1,(now-F.last)/1000); F.last=now; tickFire(dt); drawFire(); if(cur==='fire' && S.trip) fireRAF=requestAnimationFrame(step); else { fireRAF=null; } }; fireRAF=requestAnimationFrame(step); }
-function tickFire(dt){
-  F.level=Math.max(0,F.level-dt*1.4);
-  const heat = F.level>70 ? 1.3 : F.level>35 ? 1.0 : F.level>8 ? 0.55 : 0;
-  let changed=false;
-  F.slots.forEach(s=>{ if(!s) return; const g=G[s.id]; const prev=s.d; s.d+=dt*heat*g.cook.rate*9; if(Math.floor(prev/10)!==Math.floor(s.d/10)) changed=true; });
-  if(changed) renderSlots();
-  if(F.level>30 && F.level<95 && S.trip){ F.acc+=dt; if(F.acc>=10){ F.acc=0; if((S.trip.fireMoney||0)<20000){ S.trip.fireMoney=(S.trip.fireMoney||0)+500; save(); renderFoodBtns(); } } }
-  const st = F.level<=0 ? ['PIT-01','불 꺼짐 (장작을 넣으세요)'] : F.level<25 ? ['PIT-04','숯불 (은은하게 구워져요)'] : F.level<60 ? ['PIT-02','불이 붙었어요'] : ['PIT-03','활활 타요'];
-  if($('#fireState').textContent!==st[1]){ $('#fireState').textContent=st[1]; $('#pitIcon').src=pathOf(st[0],'top'); }
-  $('#fireBar').style.width=F.level+'%';
-  if(F.audio) F.audio.gn.gain.value = F.level/100*0.5;
-}
-function drawFire(){
-  const t=S.trip; if(!t) return; const W=fc.width,H=fc.height, pl=P[t.place];
-  const night = true; // 불멍은 해 질 녘~밤
-  const bg=sprite(pl.bgNight,'bg')||sprite(pl.bgDay,'bg');
-  if(bg){ const r=Math.max(W/bg.width,H/bg.height); fx.drawImage(bg,(W-bg.width*r)/2,(H-bg.height*r)/2,bg.width*r,bg.height*r); } else { fx.fillStyle='#1b2540'; fx.fillRect(0,0,W,H); }
-  // 바닥
-  const gy=H*0.78; fx.fillStyle='rgba(30,22,16,.55)'; fx.fillRect(0,gy,W,H-gy);
-  // 축척: 화면 높이 = 230cm
-  const k=H/230;
-  const fire=tripFire(); const fim=sprite(fire.id,'shop')||sprite(fire.id,'top');
-  const fw=Math.max(fire.w,40)*k*1.4, fh=fim?fw*fim.height/fim.width:fire.h*k;
-  const fxc=W/2, fyb=gy+H*0.05;
-  // 사람들 (실제 키 비율)
-  const ppl=S.party; ppl.forEach((m,i)=>{ const im=sprite('CHAR-'+m.t,'front'); if(!im) return; const h=m.h*k*0.62; const w=h*im.width/im.height; const side=i%2?1:-1; const dist=(1+Math.floor(i/2))*W*0.16+fw*0.3; fx.globalAlpha=.95; fx.drawImage(im,fxc+side*dist-w/2,fyb-h,w,h); fx.globalAlpha=1; });
-  // 불빛
-  const glow=F.level/100; if(glow>0){ const gr=fx.createRadialGradient(fxc,fyb-fh,0,fxc,fyb-fh,W*0.45); gr.addColorStop(0,`rgba(255,150,60,${0.45*glow})`); gr.addColorStop(1,'rgba(255,150,60,0)'); fx.fillStyle=gr; fx.fillRect(0,0,W,H); }
-  if(fim) fx.drawImage(fim,fxc-fw/2,fyb-fh,fw,fh); else { fx.fillStyle='#999'; fx.fillRect(fxc-fw/2,fyb-fh,fw,fh); }
-  // 불꽃 입자
-  const n = Math.floor(F.level/14) + (Math.random()<(F.level%14)/14?1:0);
-  for(let i=0;i<n;i++) F.parts.push({x:fxc+(Math.random()-.5)*fw*0.55, y:fyb-fh*0.75, vx:(Math.random()-.5)*20, vy:-(40+Math.random()*90)*k/1.5, life:1, r:(6+Math.random()*10)*k/1.2});
-  if(F.level>20 && Math.random()<0.25) F.parts.push({x:fxc+(Math.random()-.5)*fw*0.4, y:fyb-fh*0.8, vx:(Math.random()-.5)*60, vy:-(120+Math.random()*120)*k/1.5, life:1.6, r:1.6*k, spark:true});
-  fx.globalCompositeOperation='lighter';
-  F.parts.forEach(p=>{ p.x+=p.vx/60; p.y+=p.vy/60; p.life-=p.spark?0.012:0.03; p.r*=p.spark?1:0.985;
-    if(p.life<=0) return; const a=Math.max(0,p.life);
-    if(p.spark){ fx.fillStyle=`rgba(255,200,90,${a})`; fx.beginPath(); fx.arc(p.x,p.y,p.r,0,7); fx.fill(); return; }
-    const gr=fx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*2); gr.addColorStop(0,`rgba(255,230,150,${a*0.55})`); gr.addColorStop(0.4,`rgba(255,130,40,${a*0.4})`); gr.addColorStop(1,'rgba(200,40,0,0)'); fx.fillStyle=gr; fx.beginPath(); fx.arc(p.x,p.y,p.r*2,0,7); fx.fill(); });
-  fx.globalCompositeOperation='source-over';
-  F.parts=F.parts.filter(p=>p.life>0).slice(-600);
-  // 연기
-  if(F.level>0 && F.level<30){ fx.fillStyle='rgba(200,200,210,0.08)'; for(let i=0;i<6;i++){ fx.beginPath(); fx.arc(fxc+Math.sin((performance.now()/700)+i)*20*k, fyb-fh-(i*18+(performance.now()/30)%18)*k, (10+i*4)*k, 0, 7); fx.fill(); } }
-  fx.fillStyle='#fffd'; fx.font=`${12*(window.devicePixelRatio||1)}px sans-serif`; fx.fillText(`${pl.name} · 사람 크기는 입력한 키 비율`,10,20*(window.devicePixelRatio||1));
-}
+window.setB=setB; window.renderSel=renderSel; window.renderSet=renderSet;
+window.setLay=(k,v)=>{ lay()[k]=v; save(); renderSidePanels(); };
 
-/* ===================== 장비 추가 도우미 ===================== */
-const CAT_MAP = {'텐트':'tent','타프':'tarp','테이블':'table','체어':'chair','의자':'chair','화로대':'fire','버너·그리들':'burner','버너':'burner','그리들':'burner','쿨러':'cooler','랜턴':'lantern','야전침대·매트':'mat','매트':'mat','침낭':'sleep','난방':'heat','안전':'safety','도구':'tool','물':'water'};
-let parsed=[];
-function csvRows(txt){ const rows=[]; let row=[],cell='',q=false; for(let i=0;i<txt.length;i++){ const c=txt[i];
-  if(q){ if(c==='"'&&txt[i+1]==='"'){cell+='"';i++;} else if(c==='"') q=false; else cell+=c; }
-  else if(c==='"') q=true; else if(c===','){row.push(cell);cell='';} else if(c==='\n'||c==='\r'){ if(c==='\r'&&txt[i+1]==='\n') i++; row.push(cell); rows.push(row); row=[]; cell=''; } else cell+=c; }
-  if(cell||row.length){row.push(cell);rows.push(row);} return rows.filter(r=>r.some(x=>x.trim())); }
-const num = v => { const n=parseFloat(String(v||'').replace(/[^\d.]/g,'')); return isFinite(n)?n:null; };
-function parseCSV(){
-  const rows=csvRows($('#csvIn').value.trim()); if(rows.length<2){ $('#csvOut').innerHTML='<p style="color:var(--bad)">헤더와 데이터가 있는 CSV를 붙여넣어 주세요.</p>'; return; }
-  const H=rows[0].map(h=>h.trim()); const col=n=>H.findIndex(h=>h.startsWith(n));
-  const ci={id:col('id'),cat:col('카테고리'),sub:col('세부형태'),brand:col('브랜드'),model:col('모델명'),price:col('가격'),w:col('외부바닥_가로'),d:col('외부바닥_세로'),h:col('최고높이'),iw:col('이너_가로'),id_:col('이너_세로'),ih:col('이너높이'),cap:col('수용인원'),kg:col('무게'),pack:col('수납크기'),color:col('색상'),url:col('공식스펙')};
-  parsed = rows.slice(1).map(r=>{
-    const g={}, est=[], warn=[]; const get=k=>ci[k]>=0?(r[ci[k]]||'').trim():'';
-    g.id=get('id')||('NEW-'+Math.random().toString(36).slice(2,6).toUpperCase());
-    const catK=get('cat'); g.cat=CAT_MAP[catK]||Object.keys(CAT_MAP).filter(k=>catK.includes(k)).map(k=>CAT_MAP[k])[0]||'tool';
-    g.brand='basic'; g.name=(get('sub')||'새 장비')+' (이름을 정해주세요)';
-    g.price=num(get('price')); if(g.price===null){ g.price=100000; est.push('price'); }
-    g.w=num(get('w')); g.d=num(get('d')); g.h=num(get('h'));
-    if(g.w===null||g.d===null){ warn.push('가로·세로 치수 없음 → 50×50 임시값'); g.w=g.w??50; g.d=g.d??50; est.push('w'); }
-    if(g.h===null){ g.h=50; est.push('h'); }
-    const iw=num(get('iw')),idd=num(get('id_')),ih=num(get('ih')); if(g.cat==='tent'){ g.inner={w:iw??Math.round(g.w*0.6),d:idd??Math.round(g.d*0.7),h:ih??Math.round(g.h*0.9)}; if(iw===null||ih===null) est.push('inner'); }
-    const cap=num(get('cap')); if(cap!==null) g.cap=cap;
-    const kg=num(get('kg')); if(kg!==null) g.kg=kg;
-    const pk=get('pack').split(/[x×*]/).map(num); if(pk.length===3 && pk.every(v=>v!==null)) g.pack=pk;
-    const hex=(get('color').match(/#[0-9a-fA-F]{6}/)||[])[0]; g.color=hex||'#8a8d8f';
-    g.ref={model:[get('brand'),get('model')].filter(Boolean).join(' ')}; const u=get('url'); if(u.startsWith('http')) g.ref.url=u;
-    if(est.length) g.est=est;
-    return {g,warn};
-  });
-  const code=parsed.map(({g})=>'  '+JSON.stringify(g).replace(/"(\w+)":/g,'$1:')+',').join('\n');
-  $('#csvOut').innerHTML = `<h3>변환 결과 ${parsed.length}개</h3>`+parsed.map(({g,warn},i)=>`<div class="row" style="border-bottom:1px dashed var(--line);padding:6px 0">
-     <b style="width:90px">${g.id}</b><span style="flex:1">${CATEGORIES[g.cat]?.name||g.cat} · ${g.w}×${g.d}×${g.h}cm · ${won(g.price)} <span class="muted">참고: ${g.ref.model}</span>${warn.map(w=>`<div style="color:var(--warn);font-size:12px">⚠️ ${w}</div>`).join('')}</span>
-     <label class="btn sm alt">위 그림<input type="file" accept="image/*" hidden onchange="loadImg(${i},'top',this)"></label>
-     <label class="btn sm alt">상점 그림<input type="file" accept="image/*" hidden onchange="loadImg(${i},'shop',this)"></label></div>`).join('')
-   + `<p class="muted">아래 코드를 data/gear.js의 GEAR 배열에 붙여넣고, name·brand를 원하는 가상 이름으로 바꾸세요. 그림은 assets/[ID]_top.webp, assets/[ID]_shop.webp로 저장하세요.</p><pre class="code">${code.replace(/</g,'&lt;')}</pre><button class="btn sm" onclick="copyCode()">코드 복사</button>`;
-  F._code=code;
+/* ===================== 캠핑카·트레일러 ===================== */
+function license(v){ if(!VEHICLE_KINDS[v.kind]||!VEHICLE_KINDS[v.kind].towed||!v.gvw) return ''; return v.gvw<=750?'보통면허 견인':v.gvw<=3500?'소형견인차 면허':'대형견인차 면허'; }
+function showVeh(id){
+  const v=V[id]; if(!v) return; const r=[['종류',(VEHICLE_KINDS[v.kind]||{}).name||v.kind],['크기',`${v.L}×${v.W}×${v.H}cm ${estMark(v,'L')}`]];
+  if(v.openL) r.push(['펼친 크기',`${v.openL}×${v.openW}cm`]); if(v.seats) r.push(['승차',v.seats+'명']); if(v.sleeps!==undefined) r.push(['취침',v.sleeps+'명'+estMark(v,'sleeps')]); if(v.innerH) r.push(['실내 높이',v.innerH+'cm'+estMark(v,'innerH')]);
+  if(v.cargo) r.push(['짐칸',v.cargo+'L'+estMark(v,'cargo')]); if(v.foldL) r.push(['빈 좌석 접으면',`+${v.foldL}L/석`+estMark(v,'foldL')]);
+  if(v.kind==='car'||v.kind==='campervan'||v.kind==='motorhome') r.push(['견인',v.tow?`가능 (${v.towKg||'?'}kg${estMark(v,'towKg')})`:'불가']);
+  if(v.gvw) r.push(['총중량',v.gvw+'kg'+estMark(v,'gvw')]); if(license(v)) r.push(['필요 면허',license(v)+' <span class="est">확인 필요</span>']); if(v.license) r.push(['면허(자료)',esc(v.license)]);
+  r.push(['가격',priceHTML(v)]); if(v.url) r.push(['공식 페이지',`<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.url.replace(/^https?:\/\//,'').slice(0,48))}</a>`]); if(v.note) r.push(['메모',esc(v.note)]);
+  openModal(`<div style="text-align:center;background:#f7f5f0;border-radius:10px;padding:8px">${imgTag(id,'side','','max-height:200px;max-width:100%')}</div><div style="margin-top:8px">${brandHTML(v.brand)}</div><h2 style="margin:4px 0 8px">${esc(v.name)}</h2>
+   <table class="spec">${r.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')}</table>
+   <div class="row" style="margin-top:12px">${(VEHICLE_KINDS[v.kind]||{}).place?`<button class="btn" onclick="addVeh('${esc(id)}')">사이트에 놓기</button>`:''}${v.kind==='roofbox'?`<button class="btn" onclick="setLay('roof','${esc(id)}');closeModal();toast('짐 싣기에 루프박스를 넣었어요')">짐 싣기에 쓰기</button>`:''}<button class="btn alt" onclick="toggleCompare('${esc(id)}')">${S.compare.includes(id)?'비교 빼기':'비교 담기'}</button></div>`);
 }
-function copyCode(){ try{ navigator.clipboard.writeText(F._code); toast('복사했어요'); }catch(e){ toast('복사하지 못했어요. 직접 선택해 복사하세요'); } }
-function loadImg(i,kind,inp){ const f=inp.files[0]; if(!f) return; const id=parsed[i].g.id; const r=new FileReader(); r.onload=()=>{ const im=new Image(); im.onload=()=>{ const c=document.createElement('canvas'); const s=Math.min(1,320/Math.max(im.width,im.height)); c.width=im.width*s; c.height=im.height*s; c.getContext('2d').drawImage(im,0,0,c.width,c.height); (CUSTOM_IMG[id]=CUSTOM_IMG[id]||{})[kind]=c.toDataURL('image/webp',0.85); toast(`${id} ${kind==='top'?'위':'상점'} 그림을 넣었어요 (시험 추가할 때 함께 저장)`); }; im.src=r.result; }; r.readAsDataURL(f); }
-$('#btnParse').onclick=parseCSV;
-$('#btnTry').onclick=()=>{ if(!parsed.length) parseCSV(); if(!parsed.length) return; parsed.forEach(({g})=>{ CUSTOM=CUSTOM.filter(x=>x.id!==g.id); CUSTOM.push(g); }); store('rc_custom',CUSTOM); store('rc_custom_img',CUSTOM_IMG); rebuildIndex(); renderDev(); toast(`${parsed.length}개를 상점에 시험 추가했어요`); };
-$('#btnClearCustom').onclick=()=>ask('시험 추가한 장비를 모두 지울까요?',()=>{ CUSTOM=[]; CUSTOM_IMG={}; store('rc_custom',CUSTOM); store('rc_custom_img',CUSTOM_IMG); rebuildIndex(); renderDev(); });
-function renderDev(){ $('#customList').innerHTML = CUSTOM.length ? CUSTOM.map(g=>`<div>${g.id} · ${CATEGORIES[g.cat]?.name||g.cat} · ${g.name} <button class="btn sm alt" onclick="shopTab='${g.cat}';go('shop')">상점에서 보기</button></div>`).join('') : '없음'; }
+window.showVeh=showVeh;
 
 /* ===================== 시작 ===================== */
-save(); go('home');
+Object.defineProperty(window,'S',{get:()=>S}); window.save=save; window.lay=lay; window.placeGear=placeGear;
+/* ===================== 잠금(비밀번호) ===================== */
+// 화면 잠금용입니다. 정적 사이트라 파일 자체를 숨기지는 못해요.
+const PW_HASH=8175273069625588;
+function cyrb53(str,seed=0){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0);}
+function unlock(){ $('#lock').classList.add('hide'); $('#hdr').classList.remove('hide'); $('#app').classList.remove('hide'); updCmp(); go(); }
+window.lockNow=()=>{ try{ sessionStorage.removeItem('rcp_unlock'); }catch(e){} location.reload(); };
+$('#lockForm').onsubmit=ev=>{ ev.preventDefault(); const v=$('#pw').value;
+  if(cyrb53('rcp-planner:'+v)===PW_HASH){ try{ sessionStorage.setItem('rcp_unlock','1'); }catch(e){} unlock(); }
+  else { $('#pwMsg').textContent='비밀번호가 달라요'; $('#pw').value=''; const f=$('#lockForm'); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); } };
+let ok=false; try{ ok=sessionStorage.getItem('rcp_unlock')==='1'; }catch(e){}
+if(ok) unlock(); else $('#pw').focus();
+}
 </script>
 </body>
 </html>
